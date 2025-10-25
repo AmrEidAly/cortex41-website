@@ -1,6 +1,27 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser,
+  users,
+  newsletterSubscribers,
+  InsertNewsletterSubscriber,
+  useCases,
+  InsertUseCase,
+  products,
+  InsertProduct,
+  blogPosts,
+  InsertBlogPost,
+  orders,
+  InsertOrder,
+  orderItems,
+  InsertOrderItem,
+  subscriptions,
+  InsertSubscription,
+  contactSubmissions,
+  InsertContactSubmission,
+  cartItems,
+  InsertCartItem,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -35,7 +56,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     const updateSet: Record<string, unknown> = {};
 
-    const textFields = ["name", "email", "loginMethod"] as const;
+    const textFields = ["name", "email", "loginMethod", "phone", "company"] as const;
     type TextField = (typeof textFields)[number];
 
     const assignNullable = (field: TextField) => {
@@ -89,4 +110,149 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Newsletter Subscribers
+export async function subscribeToNewsletter(data: InsertNewsletterSubscriber) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(newsletterSubscribers).values(data).onDuplicateKeyUpdate({
+    set: { status: "subscribed", subscribedAt: new Date() },
+  });
+}
+
+// Use Cases
+export async function getAllUseCases() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(useCases).where(eq(useCases.published, true)).orderBy(useCases.sortOrder);
+}
+
+export async function getUseCaseBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(useCases).where(eq(useCases.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createUseCase(data: InsertUseCase) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(useCases).values(data);
+}
+
+// Products
+export async function getAllProducts() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(products).where(eq(products.published, true)).orderBy(products.sortOrder);
+}
+
+export async function getProductBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createProduct(data: InsertProduct) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(products).values(data);
+}
+
+// Blog Posts
+export async function getAllBlogPosts(limit?: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  let query = db.select().from(blogPosts).where(eq(blogPosts.published, true)).orderBy(desc(blogPosts.publishedAt));
+  
+  if (limit) {
+    query = query.limit(limit) as any;
+  }
+
+  return query;
+}
+
+export async function getBlogPostBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createBlogPost(data: InsertBlogPost) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(blogPosts).values(data);
+}
+
+// Contact Submissions
+export async function createContactSubmission(data: InsertContactSubmission) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(contactSubmissions).values(data);
+}
+
+// Cart Items
+export async function getCartItems(userId?: number, sessionId?: string) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const condition = userId 
+    ? eq(cartItems.userId, userId)
+    : sessionId 
+      ? eq(cartItems.sessionId, sessionId)
+      : undefined;
+
+  if (!condition) return [];
+
+  return db.select().from(cartItems).where(condition);
+}
+
+export async function addToCart(data: InsertCartItem) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(cartItems).values(data);
+}
+
+export async function removeFromCart(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(cartItems).where(eq(cartItems.id, id));
+}
+
+export async function clearCart(userId?: number, sessionId?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const condition = userId 
+    ? eq(cartItems.userId, userId)
+    : sessionId 
+      ? eq(cartItems.sessionId, sessionId)
+      : undefined;
+
+  if (!condition) return;
+
+  await db.delete(cartItems).where(condition);
+}
+
