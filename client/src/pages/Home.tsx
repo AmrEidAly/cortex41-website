@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import OrbBackground from "@/components/OrbBackground";
+import SquaresBackground from "@/components/SquaresBackground";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { TiltCard } from "@/components/TiltCard";
 import { 
@@ -80,12 +80,8 @@ export default function Home() {
     <div ref={containerRef} className="min-h-screen bg-background overflow-hidden">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
-        {/* Circular Orb Background surrounding the text */}
-        <div className="absolute inset-0 flex items-center justify-center z-20">
-          <div className="w-[700px] h-[700px] md:w-[900px] md:h-[900px] pointer-events-auto">
-            <OrbBackground onClick={() => setIsNavMenuOpen(true)} />
-          </div>
-        </div>
+        {/* Squares Background */}
+        <SquaresBackground onClick={() => setIsNavMenuOpen(true)} />
 
         {/* Navigation Menu */}
         <OrbNavigationMenu isOpen={isNavMenuOpen} onClose={() => setIsNavMenuOpen(false)} />
