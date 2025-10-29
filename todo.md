@@ -426,3 +426,14 @@
 - [x] Add search icon and clear button
 - [x] Style search bar to match design
 
+
+
+
+## Phase 33: Remove Hero Backgrounds from Non-Landing Pages - COMPLETE
+- [x] Check which pages have SquaresBackground in hero sections
+- [x] Use Cases page already had no SquaresBackground
+- [x] Remove SquaresBackground from About page
+- [x] Remove SquaresBackground from Contact page
+- [x] Remove SquaresBackground from Blog page
+- [x] Keep SquaresBackground only on Home/landing page
+
