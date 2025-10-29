@@ -83,11 +83,60 @@ export const appRouter = router({
         email: z.string().email(),
         phone: z.string().optional(),
         company: z.string().optional(),
+        inquiryType: z.string().optional(),
+        module: z.string().optional(),
         message: z.string(),
         submissionType: z.enum(["contact", "booking", "get-started"]),
       }))
       .mutation(async ({ input }) => {
-        await db.createContactSubmission(input);
+        const submission = await db.createContactSubmission(input);
+        
+        // Trigger webhook if configured
+        const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
+        if (webhookUrl) {
+          try {
+            const response = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...input,
+                submittedAt: new Date().toISOString(),
+                source: 'cortex41_website',
+              }),
+            });
+            
+            await db.updateContactSubmissionWebhookStatus(
+              submission.id,
+              true,
+              await response.text()
+            );
+          } catch (error) {
+            console.error('Webhook failed:', error);
+            await db.updateContactSubmissionWebhookStatus(
+              submission.id,
+              false,
+              error instanceof Error ? error.message : 'Unknown error'
+            );
+          }
+        }
+        
+        return { success: true };
+      }),
+    
+    list: protectedProcedure
+      .query(async ({ ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        return db.getAllContactSubmissions();
+      }),
+    
+    updateStatus: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        status: z.enum(["new", "read", "responded", "archived"]),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        await db.updateContactSubmissionStatus(input.id, input.status);
         return { success: true };
       }),
   }),

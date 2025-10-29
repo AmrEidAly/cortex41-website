@@ -84,6 +84,9 @@ export const blogPosts = mysqlTable("blog_posts", {
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("publishedAt"),
   viewCount: int("viewCount").default(0).notNull(),
+  // Social media auto-posting
+  autoPostToSocial: boolean("autoPostToSocial").default(false).notNull(),
+  socialPostStatus: text("socialPostStatus"), // JSON object with platform statuses
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -178,9 +181,13 @@ export const contactSubmissions = mysqlTable("contact_submissions", {
   email: varchar("email", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 50 }),
   company: varchar("company", { length: 255 }),
+  inquiryType: varchar("inquiryType", { length: 100 }), // General, Demo, Pricing, Support
+  module: varchar("module", { length: 100 }), // Which product/module they're interested in
   message: text("message").notNull(),
   submissionType: varchar("submissionType", { length: 50 }).notNull(), // "contact", "booking", "get-started"
   status: mysqlEnum("status", ["new", "read", "responded", "archived"]).default("new").notNull(),
+  webhookSent: boolean("webhookSent").default(false).notNull(),
+  webhookResponse: text("webhookResponse"), // Store webhook response for debugging
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

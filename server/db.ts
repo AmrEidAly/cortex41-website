@@ -208,7 +208,36 @@ export async function createContactSubmission(data: InsertContactSubmission) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  await db.insert(contactSubmissions).values(data);
+  const result = await db.insert(contactSubmissions).values(data);
+  return { id: Number(result.insertId), ...data };
+}
+
+export async function getAllContactSubmissions() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.createdAt));
+}
+
+export async function updateContactSubmissionStatus(id: number, status: 'new' | 'read' | 'responded' | 'archived') {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(contactSubmissions)
+    .set({ status })
+    .where(eq(contactSubmissions.id, id));
+}
+
+export async function updateContactSubmissionWebhookStatus(id: number, sent: boolean, response: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(contactSubmissions)
+    .set({ 
+      webhookSent: sent,
+      webhookResponse: response 
+    })
+    .where(eq(contactSubmissions.id, id));
 }
 
 // Cart Items

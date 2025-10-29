@@ -437,3 +437,43 @@
 - [x] Remove SquaresBackground from Blog page
 - [x] Keep SquaresBackground only on Home/landing page
 
+
+
+
+## Phase 34: Database Integration for Blog - In Progress
+- [x] blog_posts table already exists in schema
+- [x] Added social media auto-posting fields to blog_posts
+- [ ] Add API endpoints for blog CRUD operations (create, update, delete)
+- [ ] Create admin interface for managing blog posts
+- [ ] Migrate mock data to database
+- [ ] Update Blog page to fetch from database
+
+## Phase 35: Social Media Auto-Posting Integration - In Progress
+- [ ] Research social media API integrations (Twitter, LinkedIn, Facebook)
+- [ ] Add social media credentials to secrets
+- [ ] Create social media posting service
+- [ ] Add auto-post toggle to blog admin
+- [ ] Implement posting logic on blog publish
+- [ ] Add posting status tracking
+
+## Phase 36: Contact Form Database & Webhook Integration - In Progress
+- [x] contact_submissions table already exists in schema
+- [x] Added inquiryType, module, webhookSent fields to schema
+- [x] Updated API endpoint to save contact form submissions
+- [x] Added webhook URL support via CONTACT_WEBHOOK_URL env variable
+- [x] Implemented webhook trigger on form submission (n8n compatible)
+- [x] Added webhook response tracking in database
+- [x] Created admin endpoints to view and manage submissions
+- [ ] Update Contact form UI to use new API
+- [ ] Add admin page to view submissions
+- [ ] Add email notification on submission
+
+## Phase 37: Enhanced Blog Post Detail Page - In Progress
+- [ ] Update BlogPost page with full post view
+- [ ] Add comments section
+- [ ] Add social sharing buttons
+- [ ] Add related posts section
+- [ ] Add author bio section
+- [ ] Add table of contents for long posts
+- [ ] Add reading progress indicator
+
