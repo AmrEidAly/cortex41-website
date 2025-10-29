@@ -201,7 +201,7 @@ Return ONLY a JSON array of tag strings, nothing else.`;
 
         return { tags };
       }),
-    }),
+  }),
     contentBlocks: router({
       getByPage: protectedProcedure
         .input(z.object({ page: z.string() }))

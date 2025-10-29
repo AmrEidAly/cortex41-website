@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { NeuralBackground } from "@/components/NeuralBackground";
+import OrbBackground from "@/components/OrbBackground";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { TiltCard } from "@/components/TiltCard";
 import { 
@@ -76,7 +76,10 @@ export default function Home() {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background overflow-hidden">
-      <NeuralBackground />
+      {/* Animated Orb Background */}
+      <div className="fixed inset-0 z-0">
+        <OrbBackground className="opacity-60" />
+      </div>
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
