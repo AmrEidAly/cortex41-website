@@ -47,10 +47,10 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
 
       // Draw multiple gradient layers for depth
       const layers = [
-        { radius: pulseRadius * 1.2, color: 'rgba(139, 92, 246, 0.15)', blur: 80 },
-        { radius: pulseRadius, color: 'rgba(6, 182, 212, 0.2)', blur: 60 },
-        { radius: pulseRadius * 0.8, color: 'rgba(236, 72, 153, 0.25)', blur: 40 },
-        { radius: pulseRadius * 0.6, color: 'rgba(139, 92, 246, 0.3)', blur: 30 },
+        { radius: pulseRadius * 1.2, color: 'rgba(139, 92, 246, 0.4)', blur: 80 },
+        { radius: pulseRadius, color: 'rgba(6, 182, 212, 0.5)', blur: 60 },
+        { radius: pulseRadius * 0.8, color: 'rgba(236, 72, 153, 0.6)', blur: 40 },
+        { radius: pulseRadius * 0.6, color: 'rgba(139, 92, 246, 0.7)', blur: 30 },
       ];
 
       layers.forEach((layer, index) => {
