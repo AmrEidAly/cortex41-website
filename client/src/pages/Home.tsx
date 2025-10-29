@@ -126,27 +126,89 @@ export default function Home() {
           className="relative z-10 container mx-auto px-4 text-center"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: -50, scale: 0.5 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ 
+              duration: 0.8, 
+              type: "spring",
+              bounce: 0.5
+            }}
             className="inline-block mb-8"
           >
-            <Badge className="px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30 backdrop-blur-sm">
-              <Sparkles className="w-4 h-4 mr-2 inline" />
-              Next-Generation Computer Vision AI
+            <Badge className="px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30 backdrop-blur-sm relative overflow-hidden group">
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                animate={{
+                  x: ["-100%", "200%"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+              <motion.div
+                animate={{
+                  rotate: [0, 360],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="inline-block"
+              >
+                <Sparkles className="w-4 h-4 mr-2 inline" />
+              </motion.div>
+              <span className="relative z-10">Next-Generation Computer Vision AI</span>
             </Badge>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
             className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 leading-none"
           >
-            <span className="block">Transform</span>
-            <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-pulse-glow">
-              Vision Into Value
-            </span>
+            <motion.span 
+              className="block relative"
+              initial={{ opacity: 0, x: -50, rotateX: 90 }}
+              animate={{ opacity: 1, x: 0, rotateX: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, type: "spring" }}
+            >
+              Transform
+            </motion.span>
+            <div className="block relative overflow-hidden">
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                animate={{
+                  x: ["-100%", "200%"],
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  repeatDelay: 1,
+                }}
+              />
+              {["Vision", "Into", "Value"].map((word, i) => (
+                <motion.span
+                  key={word}
+                  initial={{ opacity: 0, y: 50, scale: 0.5 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: 0.4 + (i * 0.15),
+                    type: "spring",
+                    bounce: 0.4
+                  }}
+                  className="inline-block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent relative"
+                  style={{
+                    backgroundSize: "200% 200%",
+                    animation: "gradient-shift 4s ease infinite",
+                  }}
+                >
+                  {word}{i < 2 && " "}
+                </motion.span>
+              ))}
+            </div>
           </motion.h1>
 
           <motion.p
