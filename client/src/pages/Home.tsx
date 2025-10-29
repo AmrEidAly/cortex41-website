@@ -165,7 +165,7 @@ export default function Home() {
                     type: "spring",
                     bounce: 0.4
                   }}
-                  className="inline-block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent relative"
+                  className="inline-block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent relative mr-3"
                   style={{
                     backgroundSize: "200% 200%",
                     animation: "gradient-shift 4s ease infinite",
