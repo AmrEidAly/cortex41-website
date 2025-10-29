@@ -99,3 +99,72 @@
 - [ ] Create database migration scripts
 - [ ] Prepare final deliverable package
 
+
+
+
+## Phase 10: Landing Page Redesign & Video Integration (NEW)
+- [x] Redesign hero section with stronger SME-focused CTA
+- [x] Add video background or featured video to hero section
+- [x] Restructure product offerings around 4 AI modules (Retail Analytics, Clinic Management, Workplace Analytics, Access Management)
+- [x] Create product selector: Kit 5 or Kit 10 + choose AI module
+- [ ] Integrate demo videos for each AI module/use case
+- [x] Add "Book a Demo" as primary CTA throughout the site
+- [ ] Create video gallery section showcasing different use cases
+- [ ] Add video testimonials/case studies section
+- [ ] Update database schema to support video URLs for products and use cases
+- [x] Implement video player component with controls
+- [x] Add compelling SME-focused copy emphasizing ROI and ease of deployment
+
+
+
+## Phase 11: Video Extraction & Use Cases Page (NEW)
+- [x] Browse Wix site to extract all video URLs
+- [x] Create attractive Use Cases page with video sections
+- [x] Integrate videos into hero section
+- [x] Create individual use case sections with videos
+- [ ] Add video gallery/showcase section
+- [x] Ensure videos are responsive and mobile-friendly
+- [x] Add video thumbnails and play controls
+- [ ] Update database with actual video URLs
+
+
+
+
+## Phase 12: Interactive Video Cards on Home Page (NEW)
+- [x] Replace 4 static icon boxes with larger video cards
+- [x] Add auto-playing looping videos for each AI module
+- [x] Make video cards clickable and link to respective pages/sections
+- [x] Add hover effects and overlays with module names
+- [x] Ensure smooth performance with multiple videos
+- [x] Test mobile responsiveness of video grid
+
+
+
+
+## Phase 13: Next.js Rebuild with AI Aesthetic (NEW - MAJOR)
+- [ ] Initialize Next.js 14 project with App Router
+- [ ] Set up Tailwind CSS with custom AI/tech theme
+- [ ] Install and configure shadcn/ui components
+- [ ] Configure Prisma ORM with MySQL database
+- [ ] Set up NextAuth.js for authentication
+- [ ] Design futuristic color palette (purple, cyan, gradients)
+- [ ] Add custom fonts (Space Grotesk, Inter, JetBrains Mono)
+- [ ] Implement glassmorphism design system
+- [ ] Add particle effects and animated backgrounds
+- [ ] Rebuild home page with AI aesthetic
+- [ ] Rebuild use cases page with 3D cards
+- [ ] Create admin dashboard with analytics charts
+- [ ] Implement Content Management System (Sanity/Contentlayer)
+- [ ] Build blog engine with rich text editor
+- [ ] Implement e-commerce (cart, checkout, Stripe)
+- [ ] Build members management system
+- [ ] Integrate AI chatbot (Vercel AI SDK)
+- [ ] Add social media integration
+- [ ] Implement subscription management
+- [ ] Add animated metrics and data visualizations
+- [ ] Implement micro-interactions and smooth transitions
+- [ ] Add SEO optimization (next-seo, sitemap)
+- [ ] Set up email notifications (Resend/React Email)
+- [ ] Create analytics dashboard with live charts
+- [ ] Test and optimize performance
+
