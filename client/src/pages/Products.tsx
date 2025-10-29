@@ -1,0 +1,466 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import SquaresBackground from "@/components/SquaresBackground";
+import { motion } from "framer-motion";
+import { 
+  ArrowRight, 
+  Check,
+  Package,
+  Zap,
+  Shield,
+  Clock,
+  TrendingUp,
+  DollarSign,
+  Sparkles,
+  Store,
+  Building2,
+  Factory,
+  HardHat,
+  Hospital,
+  Home,
+  Fuel,
+  Briefcase,
+  Car,
+  DoorOpen,
+  QrCode
+} from "lucide-react";
+import { Link } from "wouter";
+import { useState } from "react";
+
+// Product data from Excel
+const products = [
+  {
+    id: "CRTX-41-TR-ST-V0010",
+    name: "Transport & Storage",
+    description: "Comprehensive security monitoring for goods and personnel",
+    price: 8000,
+    features: [
+      "Warehouse Security",
+      "Inventory Management",
+      "Vehicle Tracking",
+      "Fire Safety",
+      "Access Control",
+      "Transaction Monitoring"
+    ],
+    licenses: 5,
+    icon: "🚛",
+    gradient: "from-blue-500 to-cyan-500",
+    category: "Logistics"
+  },
+  {
+    id: "CRTX-41-RS-FM-V0010",
+    name: "Real Estate & Facility Management",
+    description: "Comprehensive security solution for residential and commercial properties",
+    price: 8000,
+    features: [
+      "Property Security",
+      "Access Management",
+      "Occupancy Monitoring",
+      "Theft Prevention",
+      "Vehicle Management",
+      "Incident Investigation",
+      "Crowd Management",
+      "Abandoned Object Detection",
+      "Criminal Investigation",
+      "Infrastructure Protection",
+      "Emergency Response",
+      "Traffic Monitoring"
+    ],
+    licenses: 5,
+    icon: "🏢",
+    gradient: "from-purple-500 to-pink-500",
+    category: "Real Estate"
+  },
+  {
+    id: "CRTX-41-RT-SH-V0010",
+    name: "Retail & Shopping Malls",
+    description: "Comprehensive theft and fraud prevention",
+    price: 7000,
+    features: [
+      "Loss Prevention",
+      "Customer Analytics",
+      "Queue Management",
+      "Inventory Control",
+      "Staff Monitoring",
+      "Store Security",
+      "Transaction Security"
+    ],
+    licenses: 5,
+    icon: "🛍️",
+    gradient: "from-cyan-500 to-blue-500",
+    category: "Retail"
+  },
+  {
+    id: "CRTX-41-HL-CL-V0010",
+    name: "Healthcare & Clinics",
+    description: "Monitoring patient areas for safety and security",
+    price: 7000,
+    features: [
+      "Patient Safety",
+      "Patient & Visitors Identification",
+      "Emergency Response",
+      "Staff Monitoring",
+      "Access Control",
+      "Clinic Doctors Efficiency",
+      "Dwell Times"
+    ],
+    licenses: 5,
+    icon: "🏥",
+    gradient: "from-green-500 to-emerald-500",
+    category: "Healthcare"
+  },
+  {
+    id: "CRTX-41-FC-IN-V0010",
+    name: "Factories & Industrial",
+    description: "Worker safety and hazard detection",
+    price: 10000,
+    features: [
+      "Safety Monitoring",
+      "Equipment Protection",
+      "Access Control",
+      "Fire Prevention",
+      "Perimeter Security"
+    ],
+    licenses: 5,
+    icon: "🏭",
+    gradient: "from-orange-500 to-red-500",
+    category: "Industrial"
+  },
+  {
+    id: "CRTX-41-CN-ST-V0010",
+    name: "Construction Site",
+    description: "Construction site monitoring and protection",
+    price: 15000,
+    features: [
+      "Site Security",
+      "Safety Compliance",
+      "Equipment Monitoring",
+      "Access Control"
+    ],
+    licenses: 5,
+    icon: "👷",
+    gradient: "from-yellow-500 to-orange-500",
+    category: "Construction"
+  },
+  {
+    id: "CRTX-41-RE-CM-V0010",
+    name: "Residential Compounds",
+    description: "Comprehensive residential compound security and monitoring",
+    price: 8000,
+    features: [
+      "Parking Zones Abidance",
+      "Unleashed Pets",
+      "Unattended Pets",
+      "Unattended Children",
+      "Fall Detection",
+      "Littering",
+      "Fighting",
+      "Gate Access ANPR & Residents Verification"
+    ],
+    licenses: 5,
+    icon: "🏘️",
+    gradient: "from-indigo-500 to-purple-500",
+    category: "Residential"
+  },
+  {
+    id: "CRTX-41-OL-GS-V0010",
+    name: "Oil & Gas",
+    description: "Worker safety and hazard detection for oil and gas facilities",
+    price: 10000,
+    features: [
+      "Safety Monitoring",
+      "Equipment Protection",
+      "Access Control",
+      "Fire Prevention",
+      "Perimeter Security",
+      "Site Security",
+      "Safety Compliance",
+      "Equipment Monitoring"
+    ],
+    licenses: 5,
+    icon: "⛽",
+    gradient: "from-red-500 to-orange-500",
+    category: "Energy"
+  },
+  {
+    id: "CRTX-41-OF-WP-V0010",
+    name: "Office & Work Place",
+    description: "Employees Facility Presence, Productivity, Behavior, Access Control",
+    price: 5000,
+    features: [
+      "Employees Facility Presence",
+      "Productivity Monitoring",
+      "Behavior Analysis",
+      "Access Control"
+    ],
+    licenses: 5,
+    icon: "💼",
+    gradient: "from-blue-500 to-purple-500",
+    category: "Office"
+  },
+  {
+    id: "CRTX-41-OF-WP-V0011",
+    name: "Automated Gate Access",
+    description: "Parking, Compound and Car Gate Automated Access",
+    price: 8000,
+    features: [
+      "Vehicle ANPR",
+      "Color Detection",
+      "Shape Recognition",
+      "Driver Facial Recognition"
+    ],
+    licenses: 5,
+    icon: "🚗",
+    gradient: "from-teal-500 to-cyan-500",
+    category: "Access Control"
+  },
+  {
+    id: "CRTX-41-OF-WP-V0012",
+    name: "Door Access",
+    description: "All Door type Access",
+    price: 7500,
+    features: [
+      "Any Door Access through Normal CCTV Camera",
+      "Facial Recognition",
+      "Real-time Monitoring",
+      "Access Logs"
+    ],
+    licenses: 5,
+    icon: "🚪",
+    gradient: "from-pink-500 to-rose-500",
+    category: "Access Control"
+  },
+  {
+    id: "CRTX-41-OF-WP-V0013",
+    name: "OCR-Label Reading-QR Code",
+    description: "Skill to Read Labels, Serial Numbers and QR Codes",
+    price: 10000,
+    features: [
+      "Label Reading",
+      "Serial Number Recognition",
+      "QR Code Scanning",
+      "Barcode Detection"
+    ],
+    licenses: 5,
+    icon: "📱",
+    gradient: "from-violet-500 to-purple-500",
+    category: "Automation"
+  }
+];
+
+const categories = ["All", ...Array.from(new Set(products.map(p => p.category)))];
+
+const benefits = [
+  {
+    icon: Clock,
+    title: "Deploy in Hours",
+    description: "Plug and play setup. No complex installation or configuration required."
+  },
+  {
+    icon: DollarSign,
+    title: "Zero Hardware Investment",
+    description: "AI machine included. Just connect your existing CCTV cameras."
+  },
+  {
+    icon: TrendingUp,
+    title: "4-6 Month ROI",
+    description: "See measurable returns quickly through operational efficiencies."
+  },
+  {
+    icon: Shield,
+    title: "Enterprise Security",
+    description: "Bank-grade encryption. Your data stays secure and private."
+  }
+];
+
+export default function Products() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredProducts = selectedCategory === "All" 
+    ? products 
+    : products.filter(p => p.category === selectedCategory);
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
+        <SquaresBackground onClick={() => {}} />
+        
+        <div className="relative z-10 container mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Badge className="mb-6 px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
+              <Package className="w-4 h-4 mr-2" />
+              Industry-Specific Solutions
+            </Badge>
+            
+            <h1 className="text-5xl md:text-7xl font-bold mb-6">
+              Cortex41
+              <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                Product Catalog
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8">
+              AI-powered solutions tailored for your industry
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="bg-gradient-to-r from-primary to-secondary">
+                Get Started
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+              <Button size="lg" variant="outline">
+                Book a Demo
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-20 container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {benefits.map((benefit, index) => (
+            <motion.div
+              key={benefit.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <Card className="h-full border-2 hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6 text-center">
+                  <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                    <benefit.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{benefit.title}</h3>
+                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Category Filter */}
+      <section className="py-8 border-y bg-card/30">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap gap-3 justify-center">
+            {categories.map((category) => (
+              <Button
+                key={category}
+                variant={selectedCategory === category ? "default" : "outline"}
+                onClick={() => setSelectedCategory(category)}
+                className={selectedCategory === category ? "bg-gradient-to-r from-primary to-secondary" : ""}
+              >
+                {category}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Products Grid */}
+      <section className="py-20 container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProducts.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <Card className="h-full border-2 hover:border-primary/50 transition-all hover:shadow-lg group">
+                <CardHeader>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="text-5xl group-hover:scale-110 transition-transform">
+                      {product.icon}
+                    </div>
+                    <Badge>{product.category}</Badge>
+                  </div>
+                  <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                    {product.name}
+                  </CardTitle>
+                  <CardDescription className="text-base">
+                    {product.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent>
+                  <div className="mb-6">
+                    <p className="text-sm text-muted-foreground">
+                      Includes {product.licenses} camera licenses
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-sm font-semibold mb-3">Key Features:</p>
+                    {product.features.slice(0, 4).map((feature) => (
+                      <div key={feature} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span className="text-sm">{feature}</span>
+                      </div>
+                    ))}
+                    {product.features.length > 4 && (
+                      <p className="text-sm text-muted-foreground italic">
+                        +{product.features.length - 4} more features
+                      </p>
+                    )}
+                  </div>
+                </CardContent>
+
+                <CardFooter className="flex flex-col gap-3">
+                  <Link href="/contact">
+                    <Button 
+                      size="lg" 
+                      className="w-full bg-gradient-to-r from-primary to-secondary"
+                    >
+                      Contact Us for Pricing
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
+                  <Button size="lg" variant="outline" className="w-full">
+                    💬 Talk to AI Agent
+                  </Button>
+                </CardFooter>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 container mx-auto px-4">
+        <Card className="relative overflow-hidden border-2">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10" />
+          <div className="relative p-12 text-center space-y-6">
+            <h2 className="text-4xl font-bold">
+              Need a Custom Solution?
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              We can tailor our AI solutions to your specific industry needs and requirements
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <Link href="/contact">
+                <Button size="lg" className="bg-gradient-to-r from-primary to-secondary">
+                  Contact Sales
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </Link>
+              <Button size="lg" variant="outline">
+                Schedule Consultation
+              </Button>
+            </div>
+          </div>
+        </Card>
+      </section>
+    </div>
+  );
+}
+
