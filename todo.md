@@ -407,3 +407,12 @@
 - [x] Update navigation links
 - [x] Fix missing Shield import in About.tsx
 
+
+
+
+## Phase 31: Fix Products Page Display Issue - COMPLETE
+- [x] Fix products disappearing when scrolling (z-index/animation issue)
+- [x] Remove SquaresBackground from Products page hero section
+- [x] Reduce hero section height to show products sooner (60vh → 40vh)
+- [x] Test scrolling and visibility
+
