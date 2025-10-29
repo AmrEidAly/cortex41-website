@@ -41,11 +41,15 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
       const distortX = (mousePos.x - centerX) * mouseInfluence;
       const distortY = (mousePos.y - centerY) * mouseInfluence;
 
-      // Base radius with subtle pulsing
+      // Base radius with subtle pulsing - EXPAND DRAMATICALLY on hover
       const baseRadius = Math.min(canvas.width, canvas.height) * 0.4;
-      const pulseRadius = baseRadius + Math.sin(time * 1.5) * 15;
+      const hoverScale = isHovering ? 1.3 : 1; // Expand by 30% on hover (MORE DRAMATIC)
+      const pulseAmount = isHovering ? 40 : 15; // Much stronger pulse on hover
+      const pulseSpeed = isHovering ? 3 : 1.5; // Faster pulsing on hover
+      const pulseRadius = (baseRadius + Math.sin(time * pulseSpeed) * pulseAmount) * hoverScale;
 
-      // Step 1: Draw outer glow layers (soft halo behind the ring)
+      // Step 1: Draw outer glow layers (soft halo behind the ring) - MUCH BRIGHTER on hover
+      const hoverBrightness = isHovering ? 2.5 : 1; // DRAMATICALLY increase brightness on hover
       for (let i = 0; i < 3; i++) {
         const glowRadius = pulseRadius + (i * 25);
         const blur = 35 + (i * 15);
@@ -59,8 +63,8 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
           glowRadius
         );
         
-        glowGradient.addColorStop(0, `rgba(139, 92, 246, ${0.5 - i * 0.12})`);
-        glowGradient.addColorStop(0.5, `rgba(6, 182, 212, ${0.4 - i * 0.1})`);
+        glowGradient.addColorStop(0, `rgba(139, 92, 246, ${(0.5 - i * 0.12) * hoverBrightness})`);
+        glowGradient.addColorStop(0.5, `rgba(6, 182, 212, ${(0.4 - i * 0.1) * hoverBrightness})`);
         glowGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
         
         ctx.filter = `blur(${blur}px)`;
@@ -71,11 +75,12 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
         ctx.filter = 'none';
       }
 
-      // Step 2: Draw the main sharp ring with rotating gradient
-      const ringWidth = 3;
+      // Step 2: Draw the main sharp ring with rotating gradient - MUCH FASTER rotation on hover
+      const ringWidth = isHovering ? 5 : 3; // Much thicker ring on hover
+      const rotationSpeed = isHovering ? 6 : 2; // MUCH faster rotation on hover (3x speed)
       
       // Create rotating conic gradient for the ring
-      const ringGradient = ctx.createConicGradient(time * 2, centerX + distortX, centerY + distortY);
+      const ringGradient = ctx.createConicGradient(time * rotationSpeed, centerX + distortX, centerY + distortY);
       
       // Bright rotating colors
       ringGradient.addColorStop(0, 'rgba(6, 182, 212, 1)'); // Cyan
@@ -97,11 +102,12 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
       );
       ctx.stroke();
 
-      // Step 3: Add glow layers to the ring (makes it pop)
+      // Step 3: Add glow layers to the ring (makes it pop) - INTENSE GLOW on hover
       for (let i = 0; i < 5; i++) {
-        const glowGradient = ctx.createConicGradient(time * 2, centerX + distortX, centerY + distortY);
+        const glowGradient = ctx.createConicGradient(time * rotationSpeed, centerX + distortX, centerY + distortY);
         
-        const opacity = 0.7 - (i * 0.12);
+        const baseOpacity = isHovering ? 1.0 : 0.7; // Maximum glow on hover
+        const opacity = Math.min(1, baseOpacity - (i * 0.1)); // Keep opacity high
         glowGradient.addColorStop(0, `rgba(6, 182, 212, ${opacity})`);
         glowGradient.addColorStop(0.25, `rgba(139, 92, 246, ${opacity})`);
         glowGradient.addColorStop(0.5, `rgba(236, 72, 153, ${opacity})`);

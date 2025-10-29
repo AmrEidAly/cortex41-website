@@ -130,7 +130,7 @@ export default function Home() {
           </motion.div>
 
           <motion.h1
-            className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 leading-none"
+            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-none"
           >
             <motion.span 
               className="block relative"
