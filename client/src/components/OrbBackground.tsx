@@ -36,57 +36,112 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
       const centerX = canvas.width / 2;
       const centerY = canvas.height / 2;
       
-      // Calculate mouse influence
-      const mouseInfluence = isHovering ? 0.3 : 0;
-      const distortX = (mousePos.x - centerX) * mouseInfluence * 0.1;
-      const distortY = (mousePos.y - centerY) * mouseInfluence * 0.1;
+      // Calculate mouse influence for distortion
+      const mouseInfluence = isHovering ? 0.15 : 0;
+      const distortX = (mousePos.x - centerX) * mouseInfluence;
+      const distortY = (mousePos.y - centerY) * mouseInfluence;
 
-      // Base orb radius with pulsing animation
-      const baseRadius = Math.min(canvas.width, canvas.height) * 0.35;
-      const pulseRadius = baseRadius + Math.sin(time * 2) * 10;
+      // Base radius with subtle pulsing
+      const baseRadius = Math.min(canvas.width, canvas.height) * 0.4;
+      const pulseRadius = baseRadius + Math.sin(time * 1.5) * 15;
 
-      // Draw multiple gradient layers for depth
-      const layers = [
-        { radius: pulseRadius * 1.2, color: 'rgba(139, 92, 246, 0.15)', blur: 80 },
-        { radius: pulseRadius, color: 'rgba(6, 182, 212, 0.2)', blur: 60 },
-        { radius: pulseRadius * 0.8, color: 'rgba(236, 72, 153, 0.25)', blur: 40 },
-        { radius: pulseRadius * 0.6, color: 'rgba(139, 92, 246, 0.3)', blur: 30 },
-      ];
-
-      layers.forEach((layer, index) => {
-        // Add rotation and distortion
-        const rotation = time * (0.5 + index * 0.1);
-        const distortion = Math.sin(time * 3 + index) * 20;
+      // Step 1: Draw outer glow layers (soft halo behind the ring)
+      for (let i = 0; i < 3; i++) {
+        const glowRadius = pulseRadius + (i * 25);
+        const blur = 35 + (i * 15);
         
-        const x = centerX + distortX + Math.cos(rotation) * distortion;
-        const y = centerY + distortY + Math.sin(rotation) * distortion;
-
-        // Create radial gradient
-        const gradient = ctx.createRadialGradient(x, y, 0, x, y, layer.radius);
-        gradient.addColorStop(0, layer.color);
-        gradient.addColorStop(0.5, layer.color.replace(/[\d.]+\)/, '0.1)'));
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-        // Apply blur
-        ctx.filter = `blur(${layer.blur}px)`;
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const glowGradient = ctx.createRadialGradient(
+          centerX + distortX, 
+          centerY + distortY, 
+          pulseRadius,
+          centerX + distortX, 
+          centerY + distortY, 
+          glowRadius
+        );
+        
+        glowGradient.addColorStop(0, `rgba(139, 92, 246, ${0.5 - i * 0.12})`);
+        glowGradient.addColorStop(0.5, `rgba(6, 182, 212, ${0.4 - i * 0.1})`);
+        glowGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        
+        ctx.filter = `blur(${blur}px)`;
+        ctx.fillStyle = glowGradient;
+        ctx.beginPath();
+        ctx.arc(centerX + distortX, centerY + distortY, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
         ctx.filter = 'none';
-      });
+      }
 
-      // Add shimmer effect
-      const shimmerGradient = ctx.createLinearGradient(
-        0, 
-        0, 
-        canvas.width, 
-        canvas.height
-      );
-      shimmerGradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      shimmerGradient.addColorStop(0.5 + Math.sin(time * 2) * 0.2, 'rgba(255, 255, 255, 0.1)');
-      shimmerGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      // Step 2: Draw the main sharp ring with rotating gradient
+      const ringWidth = 3;
       
-      ctx.fillStyle = shimmerGradient;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Create rotating conic gradient for the ring
+      const ringGradient = ctx.createConicGradient(time * 2, centerX + distortX, centerY + distortY);
+      
+      // Bright rotating colors
+      ringGradient.addColorStop(0, 'rgba(6, 182, 212, 1)'); // Cyan
+      ringGradient.addColorStop(0.25, 'rgba(139, 92, 246, 1)'); // Purple
+      ringGradient.addColorStop(0.5, 'rgba(236, 72, 153, 1)'); // Pink
+      ringGradient.addColorStop(0.75, 'rgba(139, 92, 246, 1)'); // Purple
+      ringGradient.addColorStop(1, 'rgba(6, 182, 212, 1)'); // Cyan
+      
+      // Draw sharp ring (no blur) - this is the main visible ring
+      ctx.strokeStyle = ringGradient;
+      ctx.lineWidth = ringWidth;
+      ctx.beginPath();
+      ctx.arc(
+        centerX + distortX, 
+        centerY + distortY, 
+        pulseRadius, 
+        0, 
+        Math.PI * 2
+      );
+      ctx.stroke();
+
+      // Step 3: Add glow layers to the ring (makes it pop)
+      for (let i = 0; i < 5; i++) {
+        const glowGradient = ctx.createConicGradient(time * 2, centerX + distortX, centerY + distortY);
+        
+        const opacity = 0.7 - (i * 0.12);
+        glowGradient.addColorStop(0, `rgba(6, 182, 212, ${opacity})`);
+        glowGradient.addColorStop(0.25, `rgba(139, 92, 246, ${opacity})`);
+        glowGradient.addColorStop(0.5, `rgba(236, 72, 153, ${opacity})`);
+        glowGradient.addColorStop(0.75, `rgba(139, 92, 246, ${opacity})`);
+        glowGradient.addColorStop(1, `rgba(6, 182, 212, ${opacity})`);
+        
+        const blur = 6 + (i * 5);
+        ctx.filter = `blur(${blur}px)`;
+        ctx.strokeStyle = glowGradient;
+        ctx.lineWidth = ringWidth + (i * 1.5);
+        
+        ctx.beginPath();
+        ctx.arc(
+          centerX + distortX, 
+          centerY + distortY, 
+          pulseRadius, 
+          0, 
+          Math.PI * 2
+        );
+        ctx.stroke();
+        ctx.filter = 'none';
+      }
+
+      // Step 4: Dark center to keep text readable
+      const centerGradient = ctx.createRadialGradient(
+        centerX + distortX, 
+        centerY + distortY, 
+        0,
+        centerX + distortX, 
+        centerY + distortY, 
+        pulseRadius * 0.85
+      );
+      centerGradient.addColorStop(0, 'rgba(0, 0, 0, 0.85)');
+      centerGradient.addColorStop(0.7, 'rgba(0, 0, 0, 0.5)');
+      centerGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      
+      ctx.fillStyle = centerGradient;
+      ctx.beginPath();
+      ctx.arc(centerX + distortX, centerY + distortY, pulseRadius * 0.85, 0, Math.PI * 2);
+      ctx.fill();
 
       animationFrame = requestAnimationFrame(animate);
     };
