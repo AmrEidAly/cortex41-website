@@ -5,6 +5,8 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import AdminDashboard from "./pages/admin/Dashboard";
+import AdminVideos from "./pages/admin/Videos";
 import UseCases from "./pages/UseCases";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -18,7 +20,9 @@ function Router() {
       <main>
         <Switch>
           <Route path={"/"} component={Home} />
-          <Route path="/use-cases" component={UseCases} />
+          <Route path={"/use-cases"} component={UseCases} />
+          <Route path={"/admin"} component={AdminDashboard} />
+          <Route path={"/admin/videos"} component={AdminVideos} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />
@@ -52,3 +56,4 @@ function App() {
 }
 
 export default App;
+

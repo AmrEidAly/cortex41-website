@@ -203,3 +203,77 @@ export const cartItems = mysqlTable("cart_items", {
 export type CartItem = typeof cartItems.$inferSelect;
 export type InsertCartItem = typeof cartItems.$inferInsert;
 
+/**
+ * Videos - Manage all video content across the site
+ */
+export const videos = mysqlTable("videos", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  videoUrl: varchar("videoUrl", { length: 500 }).notNull(),
+  thumbnailUrl: varchar("thumbnailUrl", { length: 500 }),
+  videoType: mysqlEnum("videoType", ["hero", "module", "testimonial", "case_study", "other"]).default("other").notNull(),
+  moduleId: varchar("moduleId", { length: 100 }), // workplace, clinic, access, retail
+  duration: int("duration"), // Duration in seconds
+  published: boolean("published").default(true).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Video = typeof videos.$inferSelect;
+export type InsertVideo = typeof videos.$inferInsert;
+
+/**
+ * Content Blocks - Editable text sections throughout the site
+ */
+export const contentBlocks = mysqlTable("content_blocks", {
+  id: int("id").autoincrement().primaryKey(),
+  blockKey: varchar("blockKey", { length: 255 }).notNull().unique(), // e.g., "hero_title", "hero_subtitle"
+  blockType: mysqlEnum("blockType", ["text", "html", "markdown"]).default("text").notNull(),
+  content: text("content").notNull(),
+  page: varchar("page", { length: 100 }).notNull(), // home, about, contact, etc.
+  section: varchar("section", { length: 100 }), // hero, stats, cta, etc.
+  published: boolean("published").default(true).notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ContentBlock = typeof contentBlocks.$inferSelect;
+export type InsertContentBlock = typeof contentBlocks.$inferInsert;
+
+/**
+ * Media Library - All uploaded images and files
+ */
+export const mediaLibrary = mysqlTable("media_library", {
+  id: int("id").autoincrement().primaryKey(),
+  filename: varchar("filename", { length: 255 }).notNull(),
+  originalFilename: varchar("originalFilename", { length: 255 }).notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
+  fileType: varchar("fileType", { length: 50 }).notNull(), // image/jpeg, video/mp4, etc.
+  fileSize: int("fileSize").notNull(), // Size in bytes
+  width: int("width"),
+  height: int("height"),
+  uploadedBy: int("uploadedBy").notNull(),
+  alt: text("alt"),
+  caption: text("caption"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Media = typeof mediaLibrary.$inferSelect;
+export type InsertMedia = typeof mediaLibrary.$inferInsert;
+
+/**
+ * Site Settings - Global configuration
+ */
+export const siteSettings = mysqlTable("site_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  settingKey: varchar("settingKey", { length: 255 }).notNull().unique(),
+  settingValue: text("settingValue").notNull(),
+  settingType: mysqlEnum("settingType", ["string", "number", "boolean", "json"]).default("string").notNull(),
+  category: varchar("category", { length: 100 }).notNull(), // branding, colors, social, contact
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SiteSetting = typeof siteSettings.$inferSelect;
+export type InsertSiteSetting = typeof siteSettings.$inferInsert;
+

@@ -4,6 +4,8 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
+import * as cms from "./cms";
+import { TRPCError } from "@trpc/server";
 
 export const appRouter = router({
   system: systemRouter,
@@ -88,6 +90,145 @@ export const appRouter = router({
         await db.createContactSubmission(input);
         return { success: true };
       }),
+  }),
+
+  cms: router({
+    // Admin-only procedures for content management
+    videos: router({
+      list: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        return cms.getAllVideos();
+      }),
+      getByModule: protectedProcedure
+        .input(z.object({ moduleId: z.string() }))
+        .query(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          return cms.getVideoByModule(input.moduleId);
+        }),
+      create: protectedProcedure
+        .input(z.object({
+          title: z.string(),
+          description: z.string().optional(),
+          videoUrl: z.string(),
+          thumbnailUrl: z.string().optional(),
+          videoType: z.enum(["hero", "module", "testimonial", "case_study", "other"]),
+          moduleId: z.string().optional(),
+          duration: z.number().optional(),
+          published: z.boolean().default(true),
+          sortOrder: z.number().default(0),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.createVideo(input);
+          return { success: true };
+        }),
+      update: protectedProcedure
+        .input(z.object({
+          id: z.number(),
+          title: z.string().optional(),
+          description: z.string().optional(),
+          videoUrl: z.string().optional(),
+          thumbnailUrl: z.string().optional(),
+          videoType: z.enum(["hero", "module", "testimonial", "case_study", "other"]).optional(),
+          moduleId: z.string().optional(),
+          duration: z.number().optional(),
+          published: z.boolean().optional(),
+          sortOrder: z.number().optional(),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          const { id, ...updates } = input;
+          await cms.updateVideo(id, updates);
+          return { success: true };
+        }),
+      delete: protectedProcedure
+        .input(z.object({ id: z.number() }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.deleteVideo(input.id);
+          return { success: true };
+        }),
+    }),
+    contentBlocks: router({
+      getByPage: protectedProcedure
+        .input(z.object({ page: z.string() }))
+        .query(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          return cms.getContentBlocksByPage(input.page);
+        }),
+      upsert: protectedProcedure
+        .input(z.object({
+          blockKey: z.string(),
+          blockType: z.enum(["text", "html", "markdown"]),
+          content: z.string(),
+          page: z.string(),
+          section: z.string().optional(),
+          published: z.boolean().default(true),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.upsertContentBlock(input);
+          return { success: true };
+        }),
+      delete: protectedProcedure
+        .input(z.object({ blockKey: z.string() }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.deleteContentBlock(input.blockKey);
+          return { success: true };
+        }),
+    }),
+    media: router({
+      list: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        return cms.getAllMedia();
+      }),
+      getById: protectedProcedure
+        .input(z.object({ id: z.number() }))
+        .query(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          return cms.getMediaById(input.id);
+        }),
+      update: protectedProcedure
+        .input(z.object({
+          id: z.number(),
+          alt: z.string().optional(),
+          caption: z.string().optional(),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          const { id, ...updates } = input;
+          await cms.updateMedia(id, updates);
+          return { success: true };
+        }),
+      delete: protectedProcedure
+        .input(z.object({ id: z.number() }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.deleteMedia(input.id);
+          return { success: true };
+        }),
+    }),
+    settings: router({
+      getByCategory: protectedProcedure
+        .input(z.object({ category: z.string() }))
+        .query(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          return cms.getSettingsByCategory(input.category);
+        }),
+      upsert: protectedProcedure
+        .input(z.object({
+          settingKey: z.string(),
+          settingValue: z.string(),
+          settingType: z.enum(["string", "number", "boolean", "json"]),
+          category: z.string(),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.upsertSetting(input);
+          return { success: true };
+        }),
+    }),
   }),
 
   cart: router({
