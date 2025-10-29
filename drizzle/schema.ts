@@ -215,6 +215,7 @@ export const videos = mysqlTable("videos", {
   videoType: mysqlEnum("videoType", ["hero", "module", "testimonial", "case_study", "other"]).default("other").notNull(),
   moduleId: varchar("moduleId", { length: 100 }), // workplace, clinic, access, retail
   duration: int("duration"), // Duration in seconds
+  tags: text("tags"), // JSON array of AI-generated and manual tags
   published: boolean("published").default(true).notNull(),
   sortOrder: int("sortOrder").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),

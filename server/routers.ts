@@ -142,12 +142,65 @@ export const appRouter = router({
           return { success: true };
         }),
       delete: protectedProcedure
-        .input(z.object({ id: z.number() }))
-        .mutation(async ({ input, ctx }) => {
-          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
-          await cms.deleteVideo(input.id);
-          return { success: true };
-        }),
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
+        }
+        await cms.deleteVideo(input.id);
+        return { success: true };
+      }),
+
+    generateTags: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        videoType: z.string().optional(),
+        moduleId: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
+        }
+
+        const { invokeLLM } = await import("./_core/llm");
+
+        const prompt = `Generate 5-8 relevant, concise tags for a video with the following details:
+
+Title: ${input.title}
+${input.description ? `Description: ${input.description}` : ""}
+${input.videoType ? `Type: ${input.videoType}` : ""}
+${input.moduleId ? `Module: ${input.moduleId}` : ""}
+
+Tags should be:
+- Single words or short phrases (2-3 words max)
+- Relevant to computer vision, AI, and business analytics
+- Useful for search and categorization
+- Lowercase
+
+Return ONLY a JSON array of tag strings, nothing else.`;
+
+        const response = await invokeLLM({
+          messages: [
+            { role: "system", content: "You are a helpful assistant that generates relevant tags for video content. Always respond with valid JSON arrays." },
+            { role: "user", content: prompt },
+          ],
+        });
+
+        const messageContent = response.choices[0]?.message?.content;
+        const content = typeof messageContent === 'string' ? messageContent : '[]';
+        let tags: string[];
+        try {
+          // Try to parse the response as JSON
+          tags = JSON.parse(content);
+        } catch {
+          // If parsing fails, extract tags from text
+          const matches = content.match(/"([^"]+)"/g);
+          tags = matches ? matches.map((m: string) => m.replace(/"/g, "")) : [];
+        }
+
+        return { tags };
+      }),
     }),
     contentBlocks: router({
       getByPage: protectedProcedure

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -22,18 +23,21 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
-import { Plus, Edit, Trash2, Video as VideoIcon } from "lucide-react";
+import { Plus, Edit, Trash2, Video as VideoIcon, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 
 export default function AdminVideos() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingVideo, setEditingVideo] = useState<any>(null);
+  const [tags, setTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState("");
 
   const { data: videos, isLoading, refetch } = trpc.cms.videos.list.useQuery();
   const createVideo = trpc.cms.videos.create.useMutation({
     onSuccess: () => {
       toast.success("Video created successfully!");
       setIsDialogOpen(false);
+      setTags([]);
       refetch();
     },
     onError: (error) => {
@@ -45,6 +49,7 @@ export default function AdminVideos() {
       toast.success("Video updated successfully!");
       setIsDialogOpen(false);
       setEditingVideo(null);
+      setTags([]);
       refetch();
     },
     onError: (error) => {
@@ -61,6 +66,51 @@ export default function AdminVideos() {
     },
   });
 
+  const generateTags = trpc.cms.videos.generateTags.useMutation({
+    onSuccess: (data) => {
+      setTags(data.tags);
+      toast.success(`Generated ${data.tags.length} tags!`);
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to generate tags");
+    },
+  });
+
+  const handleGenerateTags = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const form = (e.target as HTMLElement).closest("form");
+    if (!form) return;
+
+    const formData = new FormData(form);
+    const title = formData.get("title") as string;
+    const description = formData.get("description") as string;
+    const videoType = formData.get("videoType") as string;
+    const moduleId = formData.get("moduleId") as string;
+
+    if (!title) {
+      toast.error("Please enter a title first");
+      return;
+    }
+
+    generateTags.mutate({
+      title,
+      description: description || undefined,
+      videoType: videoType || undefined,
+      moduleId: moduleId || undefined,
+    });
+  };
+
+  const addTag = () => {
+    if (tagInput.trim() && !tags.includes(tagInput.trim().toLowerCase())) {
+      setTags([...tags, tagInput.trim().toLowerCase()]);
+      setTagInput("");
+    }
+  };
+
+  const removeTag = (tagToRemove: string) => {
+    setTags(tags.filter(tag => tag !== tagToRemove));
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -71,6 +121,7 @@ export default function AdminVideos() {
       thumbnailUrl: formData.get("thumbnailUrl") as string || undefined,
       videoType: formData.get("videoType") as any,
       moduleId: formData.get("moduleId") as string || undefined,
+      tags: tags.length > 0 ? JSON.stringify(tags) : undefined,
       published: formData.get("published") === "true",
     };
 
@@ -79,6 +130,21 @@ export default function AdminVideos() {
     } else {
       createVideo.mutate(data);
     }
+  };
+
+  const openDialog = (video?: any) => {
+    setEditingVideo(video || null);
+    if (video?.tags) {
+      try {
+        const parsedTags = JSON.parse(video.tags);
+        setTags(Array.isArray(parsedTags) ? parsedTags : []);
+      } catch {
+        setTags([]);
+      }
+    } else {
+      setTags([]);
+    }
+    setIsDialogOpen(true);
   };
 
   const videoTypeLabels: Record<string, string> = {
@@ -112,14 +178,14 @@ export default function AdminVideos() {
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button
-                onClick={() => setEditingVideo(null)}
+                onClick={() => openDialog()}
                 className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Add Video
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <form onSubmit={handleSubmit}>
                 <DialogHeader>
                   <DialogTitle>
@@ -205,6 +271,63 @@ export default function AdminVideos() {
                       </Select>
                     </div>
                   </div>
+
+                  {/* AI Tag Generation */}
+                  <div className="grid gap-2">
+                    <div className="flex items-center justify-between">
+                      <Label>Tags</Label>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={handleGenerateTags}
+                        disabled={generateTags.isPending}
+                        className="border-purple-500/50 text-purple-500 hover:bg-purple-500/10"
+                      >
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        {generateTags.isPending ? "Generating..." : "Generate with AI"}
+                      </Button>
+                    </div>
+                    <div className="flex gap-2">
+                      <Input
+                        value={tagInput}
+                        onChange={(e) => setTagInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            addTag();
+                          }
+                        }}
+                        placeholder="Add a tag and press Enter"
+                      />
+                      <Button type="button" onClick={addTag} size="sm">
+                        Add
+                      </Button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 min-h-[40px] p-2 border border-border rounded-md">
+                      {tags.length > 0 ? (
+                        tags.map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="secondary"
+                            className="bg-purple-500/20 text-purple-500 hover:bg-purple-500/30"
+                          >
+                            {tag}
+                            <button
+                              type="button"
+                              onClick={() => removeTag(tag)}
+                              className="ml-2 hover:text-purple-700"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </Badge>
+                        ))
+                      ) : (
+                        <span className="text-sm text-muted-foreground">No tags yet</span>
+                      )}
+                    </div>
+                  </div>
+
                   <div className="grid gap-2">
                     <Label htmlFor="published">Status *</Label>
                     <Select name="published" defaultValue={editingVideo?.published ? "true" : "false"}>
@@ -238,67 +361,90 @@ export default function AdminVideos() {
           </div>
         ) : videos && videos.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {videos.map((video) => (
-              <Card key={video.id} className="glass-card border-border/50 hover:border-purple-500/50 transition-all">
-                <CardHeader>
-                  <div className="aspect-video bg-muted rounded-lg overflow-hidden mb-4">
-                    {video.thumbnailUrl ? (
-                      <img
-                        src={video.thumbnailUrl}
-                        alt={video.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <VideoIcon className="w-12 h-12 text-muted-foreground" />
+            {videos.map((video) => {
+              let videoTags: string[] = [];
+              if (video.tags) {
+                try {
+                  const parsed = JSON.parse(video.tags);
+                  videoTags = Array.isArray(parsed) ? parsed : [];
+                } catch {
+                  videoTags = [];
+                }
+              }
+
+              return (
+                <Card key={video.id} className="glass-card border-border/50 hover:border-purple-500/50 transition-all">
+                  <CardHeader>
+                    <div className="aspect-video bg-muted rounded-lg overflow-hidden mb-4">
+                      {video.thumbnailUrl ? (
+                        <img
+                          src={video.thumbnailUrl}
+                          alt={video.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <VideoIcon className="w-12 h-12 text-muted-foreground" />
+                        </div>
+                      )}
+                    </div>
+                    <CardTitle className="text-lg">{video.title}</CardTitle>
+                    <CardDescription>
+                      {videoTypeLabels[video.videoType]}
+                      {video.moduleId && ` • ${moduleOptions.find(m => m.value === video.moduleId)?.label}`}
+                    </CardDescription>
+                    {videoTags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 mt-2">
+                        {videoTags.slice(0, 3).map((tag) => (
+                          <Badge key={tag} variant="secondary" className="text-xs bg-purple-500/10 text-purple-500">
+                            {tag}
+                          </Badge>
+                        ))}
+                        {videoTags.length > 3 && (
+                          <Badge variant="secondary" className="text-xs">
+                            +{videoTags.length - 3}
+                          </Badge>
+                        )}
                       </div>
                     )}
-                  </div>
-                  <CardTitle className="text-lg">{video.title}</CardTitle>
-                  <CardDescription>
-                    {videoTypeLabels[video.videoType]}
-                    {video.moduleId && ` • ${moduleOptions.find(m => m.value === video.moduleId)?.label}`}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        setEditingVideo(video);
-                        setIsDialogOpen(true);
-                      }}
-                    >
-                      <Edit className="w-4 h-4 mr-1" />
-                      Edit
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="text-destructive hover:bg-destructive hover:text-destructive-foreground"
-                      onClick={() => {
-                        if (confirm("Are you sure you want to delete this video?")) {
-                          deleteVideo.mutate({ id: video.id });
-                        }
-                      }}
-                    >
-                      <Trash2 className="w-4 h-4 mr-1" />
-                      Delete
-                    </Button>
-                  </div>
-                  <div className="mt-3">
-                    <span className={`text-xs px-2 py-1 rounded-full ${
-                      video.published
-                        ? "bg-green-500/20 text-green-500"
-                        : "bg-yellow-500/20 text-yellow-500"
-                    }`}>
-                      {video.published ? "Published" : "Draft"}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => openDialog(video)}
+                      >
+                        <Edit className="w-4 h-4 mr-1" />
+                        Edit
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                        onClick={() => {
+                          if (confirm("Are you sure you want to delete this video?")) {
+                            deleteVideo.mutate({ id: video.id });
+                          }
+                        }}
+                      >
+                        <Trash2 className="w-4 h-4 mr-1" />
+                        Delete
+                      </Button>
+                    </div>
+                    <div className="mt-3">
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        video.published
+                          ? "bg-green-500/20 text-green-500"
+                          : "bg-yellow-500/20 text-yellow-500"
+                      }`}>
+                        {video.published ? "Published" : "Draft"}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         ) : (
           <Card className="glass-card border-border/50">
@@ -308,7 +454,7 @@ export default function AdminVideos() {
               <p className="text-muted-foreground mb-4">
                 Get started by adding your first video
               </p>
-              <Button onClick={() => setIsDialogOpen(true)}>
+              <Button onClick={() => openDialog()}>
                 <Plus className="w-4 h-4 mr-2" />
                 Add Video
               </Button>
