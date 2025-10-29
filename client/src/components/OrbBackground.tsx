@@ -42,12 +42,15 @@ export default function OrbBackground({ className = '', onClick }: OrbBackground
       const distortX = (mousePos.x - centerX) * mouseInfluence;
       const distortY = (mousePos.y - centerY) * mouseInfluence;
 
-      // Base radius with subtle pulsing - SUBTLE expand on hover
+      // Base radius with subtle pulsing
       const baseRadius = Math.min(canvas.width, canvas.height) * 0.4;
-      const hoverScale = isHovering ? 1.05 : 1; // Expand by only 5% on hover (SUBTLE)
-      const pulseAmount = isHovering ? 18 : 15; // Slightly stronger pulse on hover
-      const pulseSpeed = isHovering ? 1.8 : 1.5; // Slightly faster pulsing on hover
-      const pulseRadius = (baseRadius + Math.sin(time * pulseSpeed) * pulseAmount) * hoverScale;
+      const pulseAmount = 15;
+      const pulseSpeed = 1.5;
+      const pulseRadius = baseRadius + Math.sin(time * pulseSpeed) * pulseAmount;
+      
+      // Organic blob distortion on hover
+      const distortionAmount = isHovering ? 60 : 0; // Strong distortion on hover
+      const distortionSpeed = isHovering ? 2 : 0;
 
       // Step 1: Draw outer glow layers (soft halo behind the ring) - Slightly brighter on hover
       const hoverBrightness = isHovering ? 1.2 : 1; // Subtle brightness increase on hover
@@ -76,38 +79,54 @@ export default function OrbBackground({ className = '', onClick }: OrbBackground
         ctx.filter = 'none';
       }
 
-      // Step 2: Draw the main sharp ring with rotating gradient - Slightly faster rotation on hover
-      const ringWidth = isHovering ? 3.5 : 3; // Slightly thicker ring on hover
-      const rotationSpeed = isHovering ? 2.5 : 2; // Slightly faster rotation on hover
+      // Step 2: Draw the main sharp ring with organic distortion on hover
+      const ringWidth = 3;
+      const rotationSpeed = 2;
       
       // Create rotating conic gradient for the ring
       const ringGradient = ctx.createConicGradient(time * rotationSpeed, centerX + distortX, centerY + distortY);
       
-      // Bright rotating colors
-      ringGradient.addColorStop(0, 'rgba(6, 182, 212, 1)'); // Cyan
-      ringGradient.addColorStop(0.25, 'rgba(139, 92, 246, 1)'); // Purple
-      ringGradient.addColorStop(0.5, 'rgba(236, 72, 153, 1)'); // Pink
-      ringGradient.addColorStop(0.75, 'rgba(139, 92, 246, 1)'); // Purple
-      ringGradient.addColorStop(1, 'rgba(6, 182, 212, 1)'); // Cyan
-      
-      // Draw sharp ring (no blur) - this is the main visible ring
+      ringGradient.addColorStop(0, 'rgba(6, 182, 212, 0.9)');
+      ringGradient.addColorStop(0.25, 'rgba(139, 92, 246, 0.9)');
+      ringGradient.addColorStop(0.5, 'rgba(236, 72, 153, 0.9)');
+      ringGradient.addColorStop(0.75, 'rgba(139, 92, 246, 0.9)');
+      ringGradient.addColorStop(1, 'rgba(6, 182, 212, 0.9)');
+
       ctx.strokeStyle = ringGradient;
       ctx.lineWidth = ringWidth;
       ctx.beginPath();
-      ctx.arc(
-        centerX + distortX, 
-        centerY + distortY, 
-        pulseRadius, 
-        0, 
-        Math.PI * 2
-      );
+      
+      // Draw organic blob shape instead of perfect circle
+      const segments = 100;
+      for (let i = 0; i <= segments; i++) {
+        const angle = (i / segments) * Math.PI * 2;
+        
+        // Add multiple sine waves for organic distortion
+        const distortion = distortionAmount * (
+          Math.sin(angle * 3 + time * distortionSpeed) * 0.3 +
+          Math.sin(angle * 5 - time * distortionSpeed * 1.5) * 0.2 +
+          Math.sin(angle * 7 + time * distortionSpeed * 0.8) * 0.15
+        );
+        
+        const radius = pulseRadius + distortion;
+        const x = centerX + distortX + Math.cos(angle) * radius;
+        const y = centerY + distortY + Math.sin(angle) * radius;
+        
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      
+      ctx.closePath();
       ctx.stroke();
 
-      // Step 3: Add glow layers to the ring (makes it pop) - Subtle glow on hover
+      //      // Step 3: Add glow layers to the ring (makes it pop) - matches blob shape on hover
       for (let i = 0; i < 5; i++) {
         const glowGradient = ctx.createConicGradient(time * rotationSpeed, centerX + distortX, centerY + distortY);
         
-        const baseOpacity = isHovering ? 0.8 : 0.7; // Subtle glow increase on hover
+        const baseOpacity = isHovering ? 0.8 : 0.7;
         const opacity = baseOpacity - (i * 0.12);
         glowGradient.addColorStop(0, `rgba(6, 182, 212, ${opacity})`);
         glowGradient.addColorStop(0.25, `rgba(139, 92, 246, ${opacity})`);
@@ -118,16 +137,31 @@ export default function OrbBackground({ className = '', onClick }: OrbBackground
         const blur = 6 + (i * 5);
         ctx.filter = `blur(${blur}px)`;
         ctx.strokeStyle = glowGradient;
-        ctx.lineWidth = ringWidth + (i * 1.5);
-        
+        ctx.lineWidth = ringWidth + (i * 2);
         ctx.beginPath();
-        ctx.arc(
-          centerX + distortX, 
-          centerY + distortY, 
-          pulseRadius, 
-          0, 
-          Math.PI * 2
-        );
+        
+        // Draw same organic blob shape for glow layers
+        for (let j = 0; j <= segments; j++) {
+          const angle = (j / segments) * Math.PI * 2;
+          
+          const distortion = distortionAmount * (
+            Math.sin(angle * 3 + time * distortionSpeed) * 0.3 +
+            Math.sin(angle * 5 - time * distortionSpeed * 1.5) * 0.2 +
+            Math.sin(angle * 7 + time * distortionSpeed * 0.8) * 0.15
+          );
+          
+          const radius = pulseRadius + distortion;
+          const x = centerX + distortX + Math.cos(angle) * radius;
+          const y = centerY + distortY + Math.sin(angle) * radius;
+          
+          if (j === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        
+        ctx.closePath();
         ctx.stroke();
         ctx.filter = 'none';
       }
