@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 
 interface OrbBackgroundProps {
   className?: string;
+  onClick?: () => void;
 }
 
-export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
+export default function OrbBackground({ className = '', onClick }: OrbBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
@@ -173,10 +174,11 @@ export default function OrbBackground({ className = '' }: OrbBackgroundProps) {
   return (
     <canvas
       ref={canvasRef}
-      className={`absolute inset-0 ${className}`}
+      className={`absolute inset-0 ${className} ${onClick ? 'cursor-pointer' : ''}`}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
+      onClick={onClick}
       style={{ width: '100%', height: '100%' }}
     />
   );

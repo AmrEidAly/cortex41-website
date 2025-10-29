@@ -20,7 +20,8 @@ import {
 import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import OrbNavigationMenu from "@/components/OrbNavigationMenu";
 
 const aiModules = [
   {
@@ -73,22 +74,26 @@ export default function Home() {
 
   const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.3 });
+  const [isNavMenuOpen, setIsNavMenuOpen] = useState(false);
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background overflow-hidden">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         {/* Circular Orb Background surrounding the text */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[700px] h-[700px] md:w-[900px] md:h-[900px]">
-            <OrbBackground />
+        <div className="absolute inset-0 flex items-center justify-center z-20">
+          <div className="w-[700px] h-[700px] md:w-[900px] md:h-[900px] pointer-events-auto">
+            <OrbBackground onClick={() => setIsNavMenuOpen(true)} />
           </div>
         </div>
+
+        {/* Navigation Menu */}
+        <OrbNavigationMenu isOpen={isNavMenuOpen} onClose={() => setIsNavMenuOpen(false)} />
 
         <motion.div
           ref={heroRef}
           style={{ opacity, scale }}
-          className="relative z-10 container mx-auto px-4 text-center"
+          className="relative z-10 container mx-auto px-4 text-center pointer-events-none"
         >
           <motion.div
             initial={{ opacity: 0, y: -50, scale: 0.5 }}
@@ -192,7 +197,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16"
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16 pointer-events-auto"
           >
             <Link href="/contact">
               <Button 
