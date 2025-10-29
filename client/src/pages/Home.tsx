@@ -76,8 +76,52 @@ export default function Home() {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background overflow-hidden">
+      {/* Animated Orb Background */}
+      <div className="fixed inset-0 z-0">
+        <OrbBackground className="opacity-60" />
+      </div>
+
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
+        {/* Animated Gradient Orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            className="absolute top-1/4 -left-1/4 w-96 h-96 bg-primary/30 rounded-full blur-3xl"
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+          <motion.div
+            className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-secondary/30 rounded-full blur-3xl"
+            animate={{
+              scale: [1.2, 1, 1.2],
+              opacity: [0.5, 0.3, 0.5],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+          <motion.div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
+            animate={{
+              scale: [1, 1.3, 1],
+              opacity: [0.2, 0.4, 0.2],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </div>
 
         <motion.div
           ref={heroRef}
@@ -123,15 +167,8 @@ export default function Home() {
             </Badge>
           </motion.div>
 
-          {/* Orb surrounding the text */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0">
-            <div className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] relative">
-              <OrbBackground className="" />
-            </div>
-          </div>
-
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight relative z-10"
+            className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 leading-none"
           >
             <motion.span 
               className="block relative"
