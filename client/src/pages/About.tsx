@@ -12,7 +12,8 @@ import {
   Users,
   TrendingUp,
   Award,
-  Globe
+  Globe,
+  Shield
 } from "lucide-react";
 import { Link } from "wouter";
 

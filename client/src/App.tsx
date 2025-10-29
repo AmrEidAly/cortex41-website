@@ -8,6 +8,11 @@ import Home from "./pages/Home";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminVideos from "./pages/admin/Videos";
 import UseCases from "./pages/UseCases";
+import Products from "./pages/Products";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -21,6 +26,11 @@ function Router() {
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/use-cases"} component={UseCases} />
+          <Route path={"/products"} component={Products} />
+          <Route path={"/about"} component={About} />
+          <Route path={"/contact"} component={Contact} />
+          <Route path={"/blog"} component={Blog} />
+          <Route path={"/blog/:id"} component={BlogPost} />
           <Route path={"/admin"} component={AdminDashboard} />
           <Route path={"/admin/videos"} component={AdminVideos} />
           <Route path={"/404"} component={NotFound} />
