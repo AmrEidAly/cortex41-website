@@ -7,6 +7,7 @@ import * as db from "./db";
 import * as cms from "./cms";
 import { TRPCError } from "@trpc/server";
 import { ordersRouter } from "./routers/orders";
+import { commentsRouter } from "./routers/comments";
 
 export const appRouter = router({
   system: systemRouter,
@@ -398,6 +399,8 @@ Return ONLY a JSON array of tag strings, nothing else.`;
   }),
 
   orders: ordersRouter,
+
+  comments: commentsRouter,
 
   cart: router({
     list: publicProcedure

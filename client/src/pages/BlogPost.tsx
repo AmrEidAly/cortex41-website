@@ -18,6 +18,7 @@ import {
 import { Link, useParams } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import Comments from "@/components/Comments";
 
 export default function BlogPost() {
   const params = useParams();
@@ -246,6 +247,11 @@ export default function BlogPost() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Comments Section */}
+          <div className="mt-12">
+            <Comments postId={post.id} />
+          </div>
         </div>
       </article>
     </div>

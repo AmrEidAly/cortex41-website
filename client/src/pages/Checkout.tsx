@@ -6,16 +6,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
-import { CreditCard, Lock, Package, ArrowLeft } from "lucide-react";
+import { CreditCard, Package, ArrowLeft } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
+import StripeProvider from "@/components/StripeProvider";
+import PaymentForm from "@/components/PaymentForm";
 
 export default function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
   const { user } = useAuth();
   const [, setLocation] = useLocation();
-  const [loading, setLoading] = useState(false);
+  const [clientSecret, setClientSecret] = useState<string>("");
 
   const [formData, setFormData] = useState({
     email: user?.email || "",
@@ -26,29 +29,43 @@ export default function Checkout() {
     country: "",
   });
 
+  const createPaymentIntentMutation = trpc.orders.createPaymentIntent.useMutation({
+    onSuccess: (data) => {
+      if (data.clientSecret) {
+        setClientSecret(data.clientSecret);
+      }
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to initialize payment. Please try again.");
+    },
+  });
+
   useEffect(() => {
     if (items.length === 0) {
       setLocation("/products");
     }
   }, [items, setLocation]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      // TODO: Implement Stripe payment integration
-      // For now, simulate successful payment
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      
-      toast.success("Order placed successfully!");
-      clearCart();
-      setLocation("/dashboard/orders");
-    } catch (error) {
-      toast.error("Payment failed. Please try again.");
-    } finally {
-      setLoading(false);
+  // Create payment intent when component mounts
+  useEffect(() => {
+    if (items.length > 0 && !clientSecret && user) {
+      createPaymentIntentMutation.mutate({
+        amount: totalPrice,
+        currency: "USD",
+        items: items.map(item => ({
+          productId: item.id,
+          productName: item.name,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+      });
     }
+  }, [items, totalPrice, user, clientSecret]);
+
+  const handlePaymentSuccess = () => {
+    toast.success("Payment successful! Redirecting...");
+    clearCart();
+    // Stripe will redirect to order-confirmation page
   };
 
   if (items.length === 0) {
@@ -82,7 +99,7 @@ export default function Checkout() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-6">
                   <div className="space-y-4">
                     <h3 className="font-semibold">Contact Information</h3>
                     <div className="space-y-2">
@@ -169,27 +186,25 @@ export default function Checkout() {
                       <CreditCard className="w-5 h-5" />
                       Payment Method
                     </h3>
-                    <div className="p-4 border border-border/40 rounded-lg bg-muted/30">
-                      <p className="text-sm text-muted-foreground">
-                        Stripe payment integration will be added here
-                      </p>
-                    </div>
+                    
+                    {clientSecret ? (
+                      <StripeProvider clientSecret={clientSecret}>
+                        <PaymentForm 
+                          totalAmount={totalPrice} 
+                          onSuccess={handlePaymentSuccess}
+                        />
+                      </StripeProvider>
+                    ) : (
+                      <div className="p-4 border border-border/40 rounded-lg bg-muted/30">
+                        <p className="text-sm text-muted-foreground">
+                          {createPaymentIntentMutation.isLoading 
+                            ? "Initializing secure payment..." 
+                            : "Payment system loading..."}
+                        </p>
+                      </div>
+                    )}
                   </div>
-
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full"
-                    disabled={loading}
-                  >
-                    <Lock className="w-4 h-4 mr-2" />
-                    {loading ? "Processing..." : `Pay $${totalPrice.toFixed(2)}`}
-                  </Button>
-
-                  <p className="text-xs text-center text-muted-foreground">
-                    Your payment information is secure and encrypted
-                  </p>
-                </form>
+                </div>
               </CardContent>
             </Card>
           </motion.div>

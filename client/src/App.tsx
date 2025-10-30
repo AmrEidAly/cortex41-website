@@ -39,7 +39,7 @@ function Router() {
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/use-cases"} component={UseCases} />
-           <Route path={"products"} component={Products} />
+           <Route path={"/products"} component={Products} />
           <Route path="/products/:id" component={ProductDetail} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
