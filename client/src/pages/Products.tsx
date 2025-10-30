@@ -28,7 +28,9 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X, ShoppingCart } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
 
 // Product data from Excel
 const products = [
@@ -279,6 +281,7 @@ const benefits = [
 export default function Products() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const { addItem } = useCart();
 
   const filteredProducts = products.filter(product => {
     // Filter by category
@@ -449,18 +452,32 @@ export default function Products() {
                 </CardContent>
 
                 <CardFooter className="flex flex-col gap-3">
-                  <Link href="/contact">
-                    <Button 
-                      size="lg" 
-                      className="w-full bg-gradient-to-r from-primary to-secondary"
-                    >
-                      Contact Us for Pricing
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </Link>
-                  <Button size="lg" variant="outline" className="w-full">
-                    💬 Talk to AI Agent
+                  <Button 
+                    size="lg" 
+                    className="w-full bg-gradient-to-r from-primary to-secondary"
+                    onClick={() => {
+                      addItem({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        category: product.category,
+                      });
+                      toast.success(`${product.name} added to cart!`);
+                    }}
+                  >
+                    <ShoppingCart className="mr-2 w-4 h-4" />
+                    Add to Cart - ${product.price.toLocaleString()}
                   </Button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link href="/contact">
+                      <Button size="sm" variant="outline" className="w-full">
+                        Contact Us
+                      </Button>
+                    </Link>
+                    <Button size="sm" variant="outline" className="w-full">
+                      💬 AI Agent
+                    </Button>
+                  </div>
                 </CardFooter>
               </Card>
             </motion.div>

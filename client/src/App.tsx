@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { CartProvider } from "./contexts/CartContext";
 import Home from "./pages/Home";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminVideos from "./pages/admin/Videos";
@@ -15,6 +16,13 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
+import Orders from "./pages/dashboard/Orders";
+import Subscriptions from "./pages/dashboard/Subscriptions";
+import Profile from "./pages/dashboard/Profile";
+import Checkout from "./pages/Checkout";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -33,6 +41,13 @@ function Router() {
           <Route path={"/contact"} component={Contact} />
           <Route path={"/blog"} component={Blog} />
           <Route path={"/blog/:id"} component={BlogPost} />
+          <Route path={"/login"} component={Login} />
+          <Route path={"/signup"} component={Signup} />
+          <Route path={"/dashboard"} component={Dashboard} />
+          <Route path={"/dashboard/orders"} component={Orders} />
+          <Route path={"/dashboard/subscriptions"} component={Subscriptions} />
+          <Route path={"/dashboard/profile"} component={Profile} />
+          <Route path={"/checkout"} component={Checkout} />
           <Route path={"/admin"} component={AdminDashboard} />
           <Route path={"/admin/videos"} component={AdminVideos} />
           <Route path={"/admin/contact-submissions"} component={AdminContactSubmissions} />
@@ -60,10 +75,12 @@ function App() {
         defaultTheme="dark"
         // switchable
       >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <CartProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </CartProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
