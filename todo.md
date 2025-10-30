@@ -544,3 +544,14 @@
 - [ ] Add user management page
 - [ ] Add analytics dashboard
 
+
+
+
+## Phase 40: Show Individual OAuth Provider Buttons - COMPLETE
+- [x] Update Login page to show separate Google, Microsoft, Facebook buttons
+- [x] Update Signup page to show separate OAuth provider buttons
+- [x] Add provider logos/icons to buttons (SVG logos)
+- [x] Style buttons with provider brand colors
+- [x] Added SSO option as well
+- [ ] Test OAuth flow with each provider (requires logout first)
+
