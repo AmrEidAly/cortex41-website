@@ -446,7 +446,7 @@
 - [x] Add API endpoints for blog CRUD operations (create, update, delete)
 - [x] Create admin interface for managing blog posts
 - [ ] Migrate mock data to database
-- [ ] Update Blog page to fetch from database
+- [x] Update Blog page to fetch from database
 
 ## Phase 35: Social Media Auto-Posting Integration - In Progress
 - [ ] Research social media API integrations (Twitter, LinkedIn, Facebook)
@@ -476,4 +476,21 @@
 - [ ] Add author bio section
 - [ ] Add table of contents for long posts
 - [ ] Add reading progress indicator
+
+
+
+
+## Phase 38: OAuth Authentication & Admin Security - In Progress
+- [ ] Implement OAuth with Google Sign-In
+- [ ] Implement OAuth with Microsoft Sign-In
+- [ ] Implement OAuth with Facebook Login
+- [ ] Implement SSO (Single Sign-On) support
+- [ ] Add authentication middleware to protect admin routes
+- [ ] Create login page with OAuth buttons
+- [ ] Add user registration flow
+- [ ] Store OAuth tokens securely
+- [ ] Implement session management
+- [ ] Add role-based access control (admin vs customer)
+- [ ] Redirect unauthorized users from admin pages
+- [ ] Add logout functionality
 
