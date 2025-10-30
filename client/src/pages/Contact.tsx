@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -52,18 +53,48 @@ export default function Contact() {
     email: "",
     company: "",
     phone: "",
-    inquiry_type: "",
+    inquiryType: "",
     module: "",
     message: ""
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const submitContact = trpc.contact.submit.useMutation();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement form submission
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setIsSubmitting(true);
+    
+    try {
+      await submitContact.mutateAsync({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone || undefined,
+        company: formData.company || undefined,
+        inquiryType: formData.inquiryType || undefined,
+        module: formData.module || undefined,
+        message: formData.message,
+        submissionType: "contact",
+      });
+      
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        phone: "",
+        inquiryType: "",
+        module: "",
+        message: ""
+      });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (error) {
+      console.error("Form submission failed:", error);
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (field: string, value: string) => {
@@ -201,13 +232,13 @@ export default function Contact() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="inquiry_type">Inquiry Type *</Label>
+                        <Label htmlFor="inquiryType">Inquiry Type *</Label>
                         <Select
-                          value={formData.inquiry_type}
-                          onValueChange={(value) => handleChange("inquiry_type", value)}
+                          value={formData.inquiryType}
+                          onValueChange={(value) => handleChange("inquiryType", value)}
                           required
                         >
-                          <SelectTrigger id="inquiry_type">
+                          <SelectTrigger id="inquiryType">
                             <SelectValue placeholder="Select type" />
                           </SelectTrigger>
                           <SelectContent>
@@ -251,8 +282,13 @@ export default function Contact() {
                       />
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-primary to-secondary">
-                      Send Message
+                    <Button 
+                      type="submit" 
+                      size="lg" 
+                      className="w-full bg-gradient-to-r from-primary to-secondary"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Sending..." : "Send Message"}
                       <Send className="ml-2 w-4 h-4" />
                     </Button>
                   </form>

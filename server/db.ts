@@ -203,6 +203,22 @@ export async function createBlogPost(data: InsertBlogPost) {
   await db.insert(blogPosts).values(data);
 }
 
+export async function updateBlogPost(id: number, data: Partial<InsertBlogPost>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(blogPosts)
+    .set(data)
+    .where(eq(blogPosts.id, id));
+}
+
+export async function deleteBlogPost(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(blogPosts).where(eq(blogPosts.id, id));
+}
+
 // Contact Submissions
 export async function createContactSubmission(data: InsertContactSubmission) {
   const db = await getDb();

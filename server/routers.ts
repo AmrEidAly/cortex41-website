@@ -74,6 +74,57 @@ export const appRouter = router({
       .query(async ({ input }) => {
         return db.getBlogPostBySlug(input.slug);
       }),
+    
+    // Admin-only blog management
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string(),
+        slug: z.string(),
+        excerpt: z.string().optional(),
+        content: z.string(),
+        featuredImage: z.string().optional(),
+        category: z.string().optional(),
+        tags: z.string().optional(),
+        author: z.string(),
+        published: z.boolean().default(false),
+        autoPostToSocial: z.boolean().default(false),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        await db.createBlogPost(input);
+        
+        // TODO: Trigger social media posting if autoPostToSocial is true
+        
+        return { success: true };
+      }),
+    
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        slug: z.string().optional(),
+        excerpt: z.string().optional(),
+        content: z.string().optional(),
+        featuredImage: z.string().optional(),
+        category: z.string().optional(),
+        tags: z.string().optional(),
+        author: z.string().optional(),
+        published: z.boolean().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        const { id, ...updates } = input;
+        await db.updateBlogPost(id, updates);
+        return { success: true };
+      }),
+    
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        await db.deleteBlogPost(input.id);
+        return { success: true };
+      }),
   }),
 
   contact: router({
