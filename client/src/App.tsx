@@ -10,8 +10,10 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminVideos from "./pages/admin/Videos";
 import AdminContactSubmissions from "./pages/admin/ContactSubmissions";
 import AdminBlogPosts from "./pages/admin/BlogPosts";
+import AdminOrders from "./pages/admin/Orders";
 import UseCases from "./pages/UseCases";
 import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
@@ -22,7 +24,8 @@ import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/dashboard/Orders";
 import Subscriptions from "./pages/dashboard/Subscriptions";
 import Profile from "./pages/dashboard/Profile";
-import Checkout from "./pages/Checkout";
+import Checkout from "@/pages/Checkout";
+import OrderConfirmation from "@/pages/OrderConfirmation";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -36,7 +39,8 @@ function Router() {
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/use-cases"} component={UseCases} />
-          <Route path={"/products"} component={Products} />
+           <Route path={"products"} component={Products} />
+          <Route path="/products/:id" component={ProductDetail} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
           <Route path={"/blog"} component={Blog} />
@@ -47,11 +51,13 @@ function Router() {
           <Route path={"/dashboard/orders"} component={Orders} />
           <Route path={"/dashboard/subscriptions"} component={Subscriptions} />
           <Route path={"/dashboard/profile"} component={Profile} />
-          <Route path={"/checkout"} component={Checkout} />
+          <Route path="/checkout" component={Checkout} />
+          <Route path="/order-confirmation" component={OrderConfirmation} />
           <Route path={"/admin"} component={AdminDashboard} />
           <Route path={"/admin/videos"} component={AdminVideos} />
           <Route path={"/admin/contact-submissions"} component={AdminContactSubmissions} />
           <Route path={"/admin/blog-posts"} component={AdminBlogPosts} />
+          <Route path={"/admin/orders"} component={AdminOrders} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />
