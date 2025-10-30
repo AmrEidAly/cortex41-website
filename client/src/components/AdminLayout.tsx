@@ -41,12 +41,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const navItems = [
     { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/admin/blog-posts", icon: FileText, label: "Blog Posts" },
     { href: "/admin/videos", icon: Video, label: "Videos" },
-    { href: "/admin/content", icon: FileText, label: "Content" },
+    { href: "/admin/contact-submissions", icon: Mail, label: "Contact Submissions" },
     { href: "/admin/media", icon: Image, label: "Media Library" },
     { href: "/admin/products", icon: Package, label: "Products" },
     { href: "/admin/users", icon: Users, label: "Users" },
-    { href: "/admin/contacts", icon: Mail, label: "Contacts" },
     { href: "/admin/settings", icon: Settings, label: "Settings" },
   ];
 

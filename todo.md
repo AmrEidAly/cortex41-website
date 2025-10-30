@@ -444,7 +444,7 @@
 - [x] blog_posts table already exists in schema
 - [x] Added social media auto-posting fields to blog_posts
 - [x] Add API endpoints for blog CRUD operations (create, update, delete)
-- [ ] Create admin interface for managing blog posts
+- [x] Create admin interface for managing blog posts
 - [ ] Migrate mock data to database
 - [ ] Update Blog page to fetch from database
 
@@ -465,7 +465,7 @@
 - [x] Added webhook response tracking in database
 - [x] Created admin endpoints to view and manage submissions
 - [x] Update Contact form UI to use new API
-- [ ] Add admin page to view submissions
+- [x] Add admin page to view submissions
 - [ ] Add email notification on submission
 
 ## Phase 37: Enhanced Blog Post Detail Page - In Progress

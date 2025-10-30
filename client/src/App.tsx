@@ -7,6 +7,8 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminVideos from "./pages/admin/Videos";
+import AdminContactSubmissions from "./pages/admin/ContactSubmissions";
+import AdminBlogPosts from "./pages/admin/BlogPosts";
 import UseCases from "./pages/UseCases";
 import Products from "./pages/Products";
 import About from "./pages/About";
@@ -33,6 +35,8 @@ function Router() {
           <Route path={"/blog/:id"} component={BlogPost} />
           <Route path={"/admin"} component={AdminDashboard} />
           <Route path={"/admin/videos"} component={AdminVideos} />
+          <Route path={"/admin/contact-submissions"} component={AdminContactSubmissions} />
+          <Route path={"/admin/blog-posts"} component={AdminBlogPosts} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />
