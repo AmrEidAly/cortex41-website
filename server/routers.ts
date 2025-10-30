@@ -6,6 +6,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import * as cms from "./cms";
 import { TRPCError } from "@trpc/server";
+import { ordersRouter } from "./routers/orders";
 
 export const appRouter = router({
   system: systemRouter,
@@ -395,6 +396,8 @@ Return ONLY a JSON array of tag strings, nothing else.`;
         }),
     }),
   }),
+
+  orders: ordersRouter,
 
   cart: router({
     list: publicProcedure
