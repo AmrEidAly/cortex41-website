@@ -91,9 +91,21 @@ export const appRouter = router({
       }))
       .mutation(async ({ input, ctx }) => {
         if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
-        await db.createBlogPost(input);
+        const post = await db.createBlogPost(input);
         
-        // TODO: Trigger social media posting if autoPostToSocial is true
+        // Trigger social media posting if enabled and published
+        if (input.autoPostToSocial && input.published && post) {
+          const { postToAllPlatforms, updateBlogPostSocialStatus } = await import('./services/socialMedia');
+          const siteUrl = process.env.VITE_APP_URL || 'https://cortex41.com';
+          const results = await postToAllPlatforms({
+            title: input.title,
+            excerpt: input.excerpt || '',
+            url: `${siteUrl}/blog/${input.slug}`,
+            imageUrl: input.featuredImage,
+            tags: input.tags ? input.tags.split(',') : [],
+          });
+          await updateBlogPostSocialStatus(post.id, results);
+        }
         
         return { success: true };
       }),

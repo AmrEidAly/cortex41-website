@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { 
   ArrowLeft,
   Calendar,
@@ -8,113 +9,74 @@ import {
   User,
   Share2,
   Bookmark,
-  Tag
+  Tag,
+  Twitter,
+  Linkedin,
+  Facebook,
+  Link as LinkIcon
 } from "lucide-react";
 import { Link, useParams } from "wouter";
-
-// Mock blog post data
-const blogPost = {
-  id: 1,
-  title: "How AI is Transforming Retail: 5 Use Cases You Need to Know",
-  author: "Sarah Chen",
-  authorRole: "CEO & Co-Founder",
-  date: "2024-03-15",
-  readTime: "5 min read",
-  category: "Retail",
-  tags: ["Retail", "AI", "Customer Analytics", "ROI"],
-  image: "🛍️",
-  content: `
-    <h2>Introduction</h2>
-    <p>The retail industry is undergoing a massive transformation, driven by artificial intelligence and computer vision technology. Small and medium-sized businesses that once thought AI was out of reach are now leveraging these tools to compete with larger enterprises.</p>
-    
-    <p>In this article, we'll explore five practical use cases where AI is making a real difference in retail operations, backed by real-world data and measurable ROI.</p>
-
-    <h2>1. Customer Counting & Traffic Analysis</h2>
-    <p>Understanding foot traffic patterns is crucial for retail success. AI-powered customer counting goes far beyond simple headcounts:</p>
-    <ul>
-      <li><strong>Peak hour identification:</strong> Know exactly when your store is busiest</li>
-      <li><strong>Conversion rate tracking:</strong> Measure how many visitors become customers</li>
-      <li><strong>Zone analytics:</strong> See which areas of your store attract the most attention</li>
-    </ul>
-    
-    <p><strong>Real Impact:</strong> One retail chain saw a 15% increase in sales after optimizing staff schedules based on traffic data.</p>
-
-    <h2>2. Queue Management</h2>
-    <p>Long queues are a major source of customer frustration and lost sales. AI can:</p>
-    <ul>
-      <li>Detect queue length in real-time</li>
-      <li>Send alerts when queues exceed thresholds</li>
-      <li>Predict wait times</li>
-      <li>Optimize checkout staffing</li>
-    </ul>
-
-    <p><strong>Real Impact:</strong> Average wait time reduced by 50%, customer satisfaction scores improved by 30%.</p>
-
-    <h2>3. Heat Mapping & Customer Journey</h2>
-    <p>See your store through your customers' eyes. Heat mapping reveals:</p>
-    <ul>
-      <li>High-traffic vs. low-traffic zones</li>
-      <li>Product engagement patterns</li>
-      <li>Optimal product placement opportunities</li>
-      <li>Store layout effectiveness</li>
-    </ul>
-
-    <h2>4. Theft & Loss Prevention</h2>
-    <p>Shrinkage costs retailers billions annually. AI-powered surveillance can:</p>
-    <ul>
-      <li>Detect suspicious behavior patterns</li>
-      <li>Alert staff to potential theft</li>
-      <li>Monitor high-risk areas</li>
-      <li>Provide evidence for investigations</li>
-    </ul>
-
-    <p><strong>Real Impact:</strong> Retailers report 40-60% reduction in shrinkage after implementing AI surveillance.</p>
-
-    <h2>5. Staff Performance & Compliance</h2>
-    <p>Ensure your team is delivering excellent service:</p>
-    <ul>
-      <li>Monitor customer service interactions</li>
-      <li>Track staff presence in key areas</li>
-      <li>Ensure safety compliance</li>
-      <li>Identify training opportunities</li>
-    </ul>
-
-    <h2>Getting Started</h2>
-    <p>The good news? You don't need to implement all five use cases at once. Most successful retailers start with one or two pain points and expand from there.</p>
-
-    <p>With modern plug-and-play AI solutions like Cortex41, deployment takes hours, not months. You can start seeing ROI within weeks, with most businesses achieving full payback in 4-6 months.</p>
-
-    <h2>Conclusion</h2>
-    <p>AI is no longer a luxury reserved for large enterprises. Small and medium retailers can now access the same powerful tools, often with better ROI due to their ability to implement changes quickly.</p>
-
-    <p>The question isn't whether to adopt AI—it's when. And for most retailers, that answer is: now.</p>
-  `
-};
-
-const relatedPosts = [
-  {
-    id: 2,
-    title: "The Complete Guide to Workplace Attendance Automation",
-    category: "Workplace",
-    image: "🏢"
-  },
-  {
-    id: 3,
-    title: "ROI of AI in Healthcare: A Clinic Manager's Perspective",
-    category: "Healthcare",
-    image: "🏥"
-  },
-  {
-    id: 4,
-    title: "Security vs Privacy: How to Balance Both with AI Surveillance",
-    category: "Security",
-    image: "🔒"
-  }
-];
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export default function BlogPost() {
   const params = useParams();
-  const postId = params.id;
+  const postId = params.slug || params.id;
+
+  const { data: post, isLoading } = trpc.blog.getBySlug.useQuery(
+    { slug: postId! },
+    { enabled: !!postId }
+  );
+
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const shareTitle = post?.title || '';
+
+  const handleShare = (platform: string) => {
+    const encodedUrl = encodeURIComponent(shareUrl);
+    const encodedTitle = encodeURIComponent(shareTitle);
+    
+    const urls = {
+      twitter: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    };
+
+    if (platform === 'copy') {
+      navigator.clipboard.writeText(shareUrl);
+      toast.success('Link copied to clipboard!');
+      return;
+    }
+
+    window.open(urls[platform as keyof typeof urls], '_blank', 'width=600,height=400');
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading article...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold mb-4">Article Not Found</h1>
+          <p className="text-muted-foreground mb-6">The article you're looking for doesn't exist.</p>
+          <Link href="/blog">
+            <Button>
+              <ArrowLeft className="mr-2 w-4 h-4" />
+              Back to Blog
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -135,9 +97,9 @@ export default function BlogPost() {
         <div className="max-w-4xl mx-auto">
           {/* Article Header */}
           <div className="mb-12">
-            <Badge className="mb-4">{blogPost.category}</Badge>
+            <Badge className="mb-4">{post.category}</Badge>
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              {blogPost.title}
+              {post.title}
             </h1>
 
             {/* Meta Info */}
@@ -145,13 +107,13 @@ export default function BlogPost() {
               <div className="flex items-center gap-2">
                 <User className="w-5 h-5" />
                 <div>
-                  <div className="font-medium text-foreground">{blogPost.author}</div>
-                  <div className="text-sm">{blogPost.authorRole}</div>
+                  <div className="font-medium text-foreground">{post.author}</div>
+                  <div className="text-sm">Author</div>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5" />
-                <span>{new Date(blogPost.date).toLocaleDateString('en-US', { 
+                <span>{new Date(post.publishedAt || post.createdAt).toLocaleDateString('en-US', { 
                   year: 'numeric', 
                   month: 'long', 
                   day: 'numeric' 
@@ -159,32 +121,78 @@ export default function BlogPost() {
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5" />
-                <span>{blogPost.readTime}</span>
+                <span>{Math.ceil((post.content?.length || 0) / 1000)} min read</span>
               </div>
             </div>
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {blogPost.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  <Tag className="w-3 h-3 mr-1" />
-                  {tag}
-                </Badge>
-              ))}
-            </div>
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-8">
+                {post.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary">
+                    <Tag className="w-3 h-3 mr-1" />
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
 
-            {/* Actions */}
-            <div className="flex gap-3">
-              <Button variant="outline" size="sm">
-                <Share2 className="w-4 h-4 mr-2" />
+            {/* Social Share Buttons */}
+            <div className="flex gap-3 mb-8">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => handleShare('twitter')}
+              >
+                <Twitter className="w-4 h-4 mr-2" />
+                Tweet
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => handleShare('linkedin')}
+              >
+                <Linkedin className="w-4 h-4 mr-2" />
                 Share
               </Button>
-              <Button variant="outline" size="sm">
-                <Bookmark className="w-4 h-4 mr-2" />
-                Save
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => handleShare('facebook')}
+              >
+                <Facebook className="w-4 h-4 mr-2" />
+                Share
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => handleShare('copy')}
+              >
+                <LinkIcon className="w-4 h-4 mr-2" />
+                Copy Link
               </Button>
             </div>
           </div>
+
+          {/* Featured Image */}
+          {post.featuredImage && (
+            <div className="mb-12 rounded-lg overflow-hidden">
+              <img 
+                src={post.featuredImage} 
+                alt={post.title}
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          )}
+
+          {/* Excerpt */}
+          {post.excerpt && (
+            <div className="mb-8 p-6 border-l-4 border-primary bg-card/50 rounded-r-lg">
+              <p className="text-lg text-muted-foreground italic">
+                {post.excerpt}
+              </p>
+            </div>
+          )}
 
           {/* Article Content */}
           <div 
@@ -195,18 +203,34 @@ export default function BlogPost() {
               prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
               prose-ul:my-6 prose-ul:space-y-2
               prose-li:text-muted-foreground
-              prose-strong:text-foreground prose-strong:font-semibold"
-            dangerouslySetInnerHTML={{ __html: blogPost.content }}
+              prose-strong:text-foreground prose-strong:font-semibold
+              prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
+            dangerouslySetInnerHTML={{ __html: post.content || '' }}
           />
+
+          <Separator className="my-12" />
+
+          {/* Author Bio */}
+          <div className="flex items-start gap-4 p-6 bg-card/50 rounded-lg">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl text-white font-bold">
+              {post.author.charAt(0)}
+            </div>
+            <div className="flex-1">
+              <h3 className="font-semibold text-lg mb-1">{post.author}</h3>
+              <p className="text-sm text-muted-foreground">
+                Content creator at Cortex41, specializing in AI and computer vision solutions for businesses.
+              </p>
+            </div>
+          </div>
 
           {/* CTA */}
           <Card className="mt-12 border-2 bg-gradient-to-br from-primary/5 to-secondary/5">
             <CardContent className="p-8 text-center">
               <h3 className="text-2xl font-bold mb-4">
-                Ready to Transform Your Retail Operations?
+                Ready to Transform Your Business with AI?
               </h3>
               <p className="text-muted-foreground mb-6">
-                See how Cortex41 can help you implement these AI solutions in your business
+                See how Cortex41 can help you implement these AI solutions
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/products">
@@ -224,30 +248,6 @@ export default function BlogPost() {
           </Card>
         </div>
       </article>
-
-      {/* Related Posts */}
-      <section className="py-20 bg-card/30">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-8 text-center">Related Articles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {relatedPosts.map((post) => (
-              <Link key={post.id} href={`/blog/${post.id}`}>
-                <Card className="h-full border-2 hover:border-primary/50 transition-all hover:shadow-lg cursor-pointer group">
-                  <CardContent className="pt-6">
-                    <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">
-                      {post.image}
-                    </div>
-                    <Badge className="mb-3">{post.category}</Badge>
-                    <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
-                      {post.title}
-                    </h3>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
