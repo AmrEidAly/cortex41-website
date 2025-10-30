@@ -3,6 +3,9 @@
  * Automatically posts to Twitter, LinkedIn, and Facebook when blog posts are published
  */
 
+import { TwitterApi } from 'twitter-api-v2';
+import axios from 'axios';
+
 interface SocialMediaPost {
   title: string;
   excerpt: string;
@@ -19,7 +22,7 @@ interface SocialMediaResponse {
 }
 
 /**
- * Post to Twitter/X
+ * Post to Twitter/X using API v2
  */
 export async function postToTwitter(post: SocialMediaPost): Promise<SocialMediaResponse> {
   const twitterApiKey = process.env.TWITTER_API_KEY;
@@ -28,6 +31,7 @@ export async function postToTwitter(post: SocialMediaPost): Promise<SocialMediaR
   const twitterAccessSecret = process.env.TWITTER_ACCESS_SECRET;
 
   if (!twitterApiKey || !twitterApiSecret || !twitterAccessToken || !twitterAccessSecret) {
+    console.log('[Social Media] Twitter API credentials not configured - skipping');
     return {
       platform: 'Twitter',
       success: false,
@@ -36,19 +40,41 @@ export async function postToTwitter(post: SocialMediaPost): Promise<SocialMediaR
   }
 
   try {
+    // Initialize Twitter client
+    const client = new TwitterApi({
+      appKey: twitterApiKey,
+      appSecret: twitterApiSecret,
+      accessToken: twitterAccessToken,
+      accessSecret: twitterAccessSecret,
+    });
+
     // Format tweet text (max 280 characters)
     const hashtags = post.tags?.slice(0, 3).map(tag => `#${tag.replace(/\s+/g, '')}`).join(' ') || '';
-    const tweetText = `${post.title}\n\n${post.excerpt.substring(0, 150)}...\n\n${hashtags}\n\n${post.url}`;
+    let tweetText = `${post.title}\n\n${post.excerpt}`;
+    
+    // Add hashtags if space allows
+    if (tweetText.length + hashtags.length + post.url.length + 5 <= 280) {
+      tweetText += `\n\n${hashtags}`;
+    }
+    
+    // Add URL
+    tweetText += `\n\n${post.url}`;
+    
+    // Truncate if needed (Twitter auto-shortens URLs to ~23 chars)
+    if (tweetText.length > 280) {
+      const maxExcerptLength = 280 - post.title.length - post.url.length - hashtags.length - 10;
+      tweetText = `${post.title}\n\n${post.excerpt.substring(0, maxExcerptLength)}...\n\n${hashtags}\n\n${post.url}`;
+    }
 
-    // TODO: Implement actual Twitter API v2 call
-    // For now, this is a placeholder that logs the intent
-    console.log('[Social Media] Would post to Twitter:', { tweetText, imageUrl: post.imageUrl });
+    // Post tweet
+    const tweet = await client.v2.tweet(tweetText);
 
-    // Simulated response
+    console.log('[Social Media] Successfully posted to Twitter:', tweet.data.id);
+
     return {
       platform: 'Twitter',
       success: true,
-      postId: `twitter_${Date.now()}`
+      postId: tweet.data.id
     };
   } catch (error) {
     console.error('[Social Media] Twitter posting error:', error);
@@ -61,13 +87,14 @@ export async function postToTwitter(post: SocialMediaPost): Promise<SocialMediaR
 }
 
 /**
- * Post to LinkedIn
+ * Post to LinkedIn using LinkedIn Share API
  */
 export async function postToLinkedIn(post: SocialMediaPost): Promise<SocialMediaResponse> {
   const linkedinAccessToken = process.env.LINKEDIN_ACCESS_TOKEN;
-  const linkedinOrganizationId = process.env.LINKEDIN_ORGANIZATION_ID;
+  const linkedinPersonUrn = process.env.LINKEDIN_PERSON_URN; // Format: urn:li:person:XXXXXXXXX
 
-  if (!linkedinAccessToken || !linkedinOrganizationId) {
+  if (!linkedinAccessToken || !linkedinPersonUrn) {
+    console.log('[Social Media] LinkedIn API credentials not configured - skipping');
     return {
       platform: 'LinkedIn',
       success: false,
@@ -76,16 +103,68 @@ export async function postToLinkedIn(post: SocialMediaPost): Promise<SocialMedia
   }
 
   try {
-    // Format LinkedIn post
+    // Format LinkedIn post content
     const postContent = `${post.title}\n\n${post.excerpt}\n\nRead more: ${post.url}`;
 
-    // TODO: Implement actual LinkedIn API call
-    console.log('[Social Media] Would post to LinkedIn:', { postContent, imageUrl: post.imageUrl });
+    // Create share payload
+    const sharePayload = {
+      author: linkedinPersonUrn,
+      lifecycleState: 'PUBLISHED',
+      specificContent: {
+        'com.linkedin.ugc.ShareContent': {
+          shareCommentary: {
+            text: postContent
+          },
+          shareMediaCategory: post.imageUrl ? 'IMAGE' : 'ARTICLE',
+          media: post.imageUrl ? [
+            {
+              status: 'READY',
+              description: {
+                text: post.excerpt
+              },
+              media: post.imageUrl,
+              title: {
+                text: post.title
+              }
+            }
+          ] : [
+            {
+              status: 'READY',
+              description: {
+                text: post.excerpt
+              },
+              originalUrl: post.url,
+              title: {
+                text: post.title
+              }
+            }
+          ]
+        }
+      },
+      visibility: {
+        'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC'
+      }
+    };
+
+    // Post to LinkedIn UGC API
+    const response = await axios.post(
+      'https://api.linkedin.com/v2/ugcPosts',
+      sharePayload,
+      {
+        headers: {
+          'Authorization': `Bearer ${linkedinAccessToken}`,
+          'Content-Type': 'application/json',
+          'X-Restli-Protocol-Version': '2.0.0'
+        }
+      }
+    );
+
+    console.log('[Social Media] Successfully posted to LinkedIn:', response.data.id);
 
     return {
       platform: 'LinkedIn',
       success: true,
-      postId: `linkedin_${Date.now()}`
+      postId: response.data.id
     };
   } catch (error) {
     console.error('[Social Media] LinkedIn posting error:', error);
@@ -98,13 +177,14 @@ export async function postToLinkedIn(post: SocialMediaPost): Promise<SocialMedia
 }
 
 /**
- * Post to Facebook
+ * Post to Facebook using Graph API
  */
 export async function postToFacebook(post: SocialMediaPost): Promise<SocialMediaResponse> {
   const facebookAccessToken = process.env.FACEBOOK_ACCESS_TOKEN;
   const facebookPageId = process.env.FACEBOOK_PAGE_ID;
 
   if (!facebookAccessToken || !facebookPageId) {
+    console.log('[Social Media] Facebook API credentials not configured - skipping');
     return {
       platform: 'Facebook',
       success: false,
@@ -114,15 +194,36 @@ export async function postToFacebook(post: SocialMediaPost): Promise<SocialMedia
 
   try {
     // Format Facebook post
-    const postContent = `${post.title}\n\n${post.excerpt}\n\n${post.url}`;
+    const message = `${post.title}\n\n${post.excerpt}\n\n${post.url}`;
 
-    // TODO: Implement actual Facebook Graph API call
-    console.log('[Social Media] Would post to Facebook:', { postContent, imageUrl: post.imageUrl });
+    // Prepare post data
+    const postData: any = {
+      message,
+      access_token: facebookAccessToken
+    };
+
+    // Add link preview
+    if (post.url) {
+      postData.link = post.url;
+    }
+
+    // Post to Facebook Page
+    const response = await axios.post(
+      `https://graph.facebook.com/v18.0/${facebookPageId}/feed`,
+      postData,
+      {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+
+    console.log('[Social Media] Successfully posted to Facebook:', response.data.id);
 
     return {
       platform: 'Facebook',
       success: true,
-      postId: `facebook_${Date.now()}`
+      postId: response.data.id
     };
   } catch (error) {
     console.error('[Social Media] Facebook posting error:', error);
@@ -164,21 +265,22 @@ export async function updateBlogPostSocialStatus(
   postId: number,
   results: SocialMediaResponse[]
 ): Promise<void> {
-  const { db } = await import('../db');
+  const { getDb } = await import('../db');
   const { blogPosts } = await import('../../drizzle/schema');
   const { eq } = await import('drizzle-orm');
 
-  const socialMediaData = {
-    twitterPosted: results.find(r => r.platform === 'Twitter')?.success || false,
-    twitterPostId: results.find(r => r.platform === 'Twitter')?.postId,
-    linkedinPosted: results.find(r => r.platform === 'LinkedIn')?.success || false,
-    linkedinPostId: results.find(r => r.platform === 'LinkedIn')?.postId,
-    facebookPosted: results.find(r => r.platform === 'Facebook')?.success || false,
-    facebookPostId: results.find(r => r.platform === 'Facebook')?.postId,
+  const db = await getDb();
+
+  const statusData = {
+    twitter: results.find(r => r.platform === 'Twitter'),
+    linkedin: results.find(r => r.platform === 'LinkedIn'),
+    facebook: results.find(r => r.platform === 'Facebook'),
   };
 
+  const socialPostStatus = JSON.stringify(statusData);
+
   await db.update(blogPosts)
-    .set(socialMediaData)
+    .set({ socialPostStatus })
     .where(eq(blogPosts.id, postId));
 
   console.log(`[Social Media] Updated blog post ${postId} with social media status`);
