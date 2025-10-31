@@ -5,10 +5,12 @@ import {
   contentBlocks, 
   mediaLibrary, 
   siteSettings,
+  products,
   InsertVideo,
   InsertContentBlock,
   InsertMedia,
   InsertSiteSetting,
+  InsertProduct,
 } from "../drizzle/schema";
 
 // ==================== VIDEOS ====================
@@ -152,5 +154,39 @@ export async function deleteSetting(settingKey: string) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(siteSettings).where(eq(siteSettings.settingKey, settingKey));
+}
+
+// ==================== PRODUCTS ====================
+
+export async function getAllProducts() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(products).orderBy(desc(products.sortOrder), desc(products.createdAt));
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const results = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return results.length > 0 ? results[0] : null;
+}
+
+export async function createProduct(product: InsertProduct) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(products).values(product);
+  return result;
+}
+
+export async function updateProduct(id: number, updates: Partial<InsertProduct>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(products).set(updates).where(eq(products.id, id));
+}
+
+export async function deleteProduct(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(products).where(eq(products.id, id));
 }
 

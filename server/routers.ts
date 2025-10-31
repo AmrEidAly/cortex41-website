@@ -376,6 +376,63 @@ Return ONLY a JSON array of tag strings, nothing else.`;
           return { success: true };
         }),
     }),
+    products: router({
+      list: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+        return cms.getAllProducts();
+      }),
+      create: protectedProcedure
+        .input(z.object({
+          name: z.string(),
+          slug: z.string(),
+          description: z.string(),
+          shortDescription: z.string().optional(),
+          price: z.number(),
+          compareAtPrice: z.number().optional(),
+          licenseCount: z.number(),
+          maintenanceFeeYearly: z.number(),
+          features: z.string(),
+          imageUrl: z.string().optional(),
+          stockQuantity: z.number().default(0),
+          published: z.boolean().default(true),
+          featured: z.boolean().default(false),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.createProduct(input);
+          return { success: true };
+        }),
+      update: protectedProcedure
+        .input(z.object({
+          id: z.number(),
+          name: z.string().optional(),
+          slug: z.string().optional(),
+          description: z.string().optional(),
+          shortDescription: z.string().optional(),
+          price: z.number().optional(),
+          compareAtPrice: z.number().optional(),
+          licenseCount: z.number().optional(),
+          maintenanceFeeYearly: z.number().optional(),
+          features: z.string().optional(),
+          imageUrl: z.string().optional(),
+          stockQuantity: z.number().optional(),
+          published: z.boolean().optional(),
+          featured: z.boolean().optional(),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          const { id, ...updates } = input;
+          await cms.updateProduct(id, updates);
+          return { success: true };
+        }),
+      delete: protectedProcedure
+        .input(z.object({ id: z.number() }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
+          await cms.deleteProduct(input.id);
+          return { success: true };
+        }),
+    }),
     settings: router({
       getByCategory: protectedProcedure
         .input(z.object({ category: z.string() }))

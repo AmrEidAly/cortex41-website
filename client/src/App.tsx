@@ -11,6 +11,9 @@ import AdminVideos from "./pages/admin/Videos";
 import AdminContactSubmissions from "./pages/admin/ContactSubmissions";
 import AdminBlogPosts from "./pages/admin/BlogPosts";
 import AdminOrders from "./pages/admin/Orders";
+import AdminMediaLibrary from "./pages/admin/MediaLibrary";
+import AdminProductManagement from "./pages/admin/ProductManagement";
+import AdminSiteSettings from "./pages/admin/SiteSettings";
 import UseCases from "./pages/UseCases";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -58,6 +61,9 @@ function Router() {
           <Route path={"/admin/contact-submissions"} component={AdminContactSubmissions} />
           <Route path={"/admin/blog-posts"} component={AdminBlogPosts} />
           <Route path={"/admin/orders"} component={AdminOrders} />
+          <Route path={"/admin/media"} component={AdminMediaLibrary} />
+          <Route path={"/admin/products"} component={AdminProductManagement} />
+          <Route path={"/admin/settings"} component={AdminSiteSettings} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />
