@@ -120,7 +120,7 @@ export const orders = mysqlTable("orders", {
   id: int("id").autoincrement().primaryKey(),
   orderNumber: varchar("orderNumber", { length: 50 }).notNull().unique(),
   userId: int("userId").notNull(),
-  status: mysqlEnum("status", ["pending", "processing", "completed", "cancelled", "refunded"]).default("pending").notNull(),
+  status: mysqlEnum("status", ["pending", "processing", "shipped", "delivered", "completed", "cancelled", "refunded"]).default("pending").notNull(),
   subtotal: int("subtotal").notNull(), // Amount in cents
   tax: int("tax").default(0).notNull(),
   shipping: int("shipping").default(0).notNull(),

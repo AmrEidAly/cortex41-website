@@ -4,6 +4,7 @@ import { createPaymentIntent, getPaymentIntent } from '../services/stripe';
 import { getDb } from '../db';
 import { orders, orderItems } from '../../drizzle/schema';
 import { eq, desc } from 'drizzle-orm';
+import { sendOrderConfirmationEmail, sendAdminOrderNotification, sendShippingConfirmationEmail, sendOrderStatusUpdateEmail } from '../services/emailSimple';
 
 export const ordersRouter = router({
   // Create payment intent for checkout
@@ -98,6 +99,59 @@ export const ordersRouter = router({
         }))
       );
 
+      // Send order confirmation email to customer
+      const subtotal = totalAmount;
+      const shipping = 0; // Free shipping for now
+      const tax = totalAmount * 0.1; // 10% tax estimate
+      const total = subtotal + shipping + tax;
+
+      await sendOrderConfirmationEmail({
+        orderNumber: order.id,
+        customerName: input.shippingAddress.fullName,
+        customerEmail: ctx.user.email || '',
+        items: input.items.map(item => ({
+          name: item.productName,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+        subtotal,
+        shipping,
+        tax,
+        total,
+        shippingAddress: {
+          address: input.shippingAddress.addressLine1,
+          city: input.shippingAddress.city,
+          state: input.shippingAddress.state,
+          zip: input.shippingAddress.postalCode,
+          country: input.shippingAddress.country,
+        },
+        paymentMethod: 'Credit Card',
+      });
+
+      // Send order notification to admin
+      await sendAdminOrderNotification({
+        orderNumber: order.id,
+        customerName: input.shippingAddress.fullName,
+        customerEmail: ctx.user.email || '',
+        items: input.items.map(item => ({
+          name: item.productName,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+        subtotal,
+        shipping,
+        tax,
+        total,
+        shippingAddress: {
+          address: input.shippingAddress.addressLine1,
+          city: input.shippingAddress.city,
+          state: input.shippingAddress.state,
+          zip: input.shippingAddress.postalCode,
+          country: input.shippingAddress.country,
+        },
+        paymentMethod: 'Credit Card',
+      });
+
       return order;
     }),
 
@@ -161,15 +215,67 @@ export const ordersRouter = router({
   updateOrderStatus: adminProcedure
     .input(z.object({
       orderId: z.string(),
-      status: z.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
+      status: z.enum(['pending', 'processing', 'shipped', 'delivered', 'completed', 'cancelled', 'refunded']),
+      trackingNumber: z.string().optional(),
+      carrier: z.string().optional(),
     }))
     .mutation(async ({ input }) => {
       const db = await getDb();
+      
+      // Get order details before update
+      const [order] = await db.select().from(orders).where(eq(orders.id, input.orderId));
+      if (!order) throw new Error('Order not found');
+
+      // Get user details
+      const [user] = await db.select().from({ users: await import('../../drizzle/schema').then(m => m.users) }).where(eq((await import('../../drizzle/schema').then(m => m.users)).id, order.userId));
+      
+      // Get order items
+      const items = await db.select().from(orderItems).where(eq(orderItems.orderId, input.orderId));
+
+      // Update order status
       const [updated] = await db
         .update(orders)
         .set({ status: input.status, updatedAt: new Date() })
         .where(eq(orders.id, input.orderId))
         .returning();
+
+      // Send appropriate email based on status
+      if (user && user.email) {
+        const statusMessages: Record<string, string> = {
+          pending: 'Your order is pending and will be processed soon.',
+          processing: 'Your order is being processed and will ship soon.',
+          shipped: 'Your order has been shipped and is on its way!',
+          delivered: 'Your order has been delivered. We hope you enjoy your purchase!',
+          completed: 'Your order has been completed. Thank you for your purchase!',
+          cancelled: 'Your order has been cancelled. If you have questions, please contact support.',
+          refunded: 'Your order has been refunded. The amount will be returned to your payment method.',
+        };
+
+        if (input.status === 'shipped' && input.trackingNumber) {
+          // Send shipping confirmation with tracking
+          await sendShippingConfirmationEmail({
+            orderNumber: order.orderNumber,
+            customerName: user.name || 'Customer',
+            customerEmail: user.email,
+            trackingNumber: input.trackingNumber,
+            carrier: input.carrier,
+            items: items.map(item => ({
+              name: item.productName,
+              quantity: item.quantity,
+            })),
+          });
+        } else {
+          // Send general status update
+          await sendOrderStatusUpdateEmail({
+            orderNumber: order.orderNumber,
+            customerName: user.name || 'Customer',
+            customerEmail: user.email,
+            oldStatus: order.status,
+            newStatus: input.status,
+            statusMessage: statusMessages[input.status] || 'Your order status has been updated.',
+          });
+        }
+      }
 
       return updated;
     }),

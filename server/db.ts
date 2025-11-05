@@ -1,5 +1,6 @@
-import { eq, desc, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
+import { sendWelcomeEmail } from './services/emailSimple';
 import {
   InsertUser,
   users,
@@ -89,9 +90,21 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       updateSet.lastSignedIn = new Date();
     }
 
+    // Check if this is a new user (for welcome email)
+    const existingUser = await db.select().from(users).where(eq(users.openId, user.openId)).limit(1);
+    const isNewUser = existingUser.length === 0;
+
     await db.insert(users).values(values).onDuplicateKeyUpdate({
       set: updateSet,
     });
+
+    // Send welcome email to new users
+    if (isNewUser && user.email && user.name) {
+      await sendWelcomeEmail({
+        customerName: user.name,
+        customerEmail: user.email,
+      });
+    }
   } catch (error) {
     console.error("[Database] Failed to upsert user:", error);
     throw error;

@@ -1,0 +1,1 @@
+ALTER TABLE `orders` MODIFY COLUMN `status` enum('pending','processing','shipped','delivered','completed','cancelled','refunded') NOT NULL DEFAULT 'pending';
