@@ -12,6 +12,14 @@ export const users = mysqlTable("users", {
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
   phone: varchar("phone", { length: 50 }),
   company: varchar("company", { length: 255 }),
+  tags: text("tags"), // JSON array of customer tags
+  segment: varchar("segment", { length: 100 }), // Customer segment (VIP, Regular, New, etc.)
+  notes: text("notes"), // Internal notes about customer
+  lifetimeValue: int("lifetimeValue").default(0).notNull(), // Total spent in cents
+  totalOrders: int("totalOrders").default(0).notNull(),
+  averageOrderValue: int("averageOrderValue").default(0).notNull(), // In cents
+  lastOrderDate: timestamp("lastOrderDate"),
+  source: varchar("source", { length: 100 }), // How they found us (Google, Social, Referral, etc.)
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -19,6 +27,9 @@ export const users = mysqlTable("users", {
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+
+// Import customer management tables
+export * from './customer_tables';
 
 /**
  * Use Cases - Custom Post Type for different industry solutions

@@ -15,6 +15,7 @@ interface EmailData {
   to: string;
   subject: string;
   html: string;
+  text?: string;
 }
 
 interface OrderEmailData {
@@ -70,7 +71,7 @@ interface OrderStatusEmailData {
 /**
  * Send email (logs to console in development)
  */
-async function sendEmail(data: EmailData): Promise<boolean> {
+export async function sendEmail(data: EmailData): Promise<boolean> {
   try {
     // In development, log email to console
     console.log('\n========== EMAIL ==========');

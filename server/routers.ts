@@ -8,6 +8,10 @@ import * as cms from "./cms";
 import { TRPCError } from "@trpc/server";
 import { ordersRouter } from "./routers/orders";
 import { commentsRouter } from "./routers/comments";
+import { customersRouter } from "./routers/customers";
+import { inquiriesRouter } from "./routers/inquiries";
+import { emailAutomationRouter } from "./routers/emailAutomation";
+import { invoicesRouter } from "./routers/invoices";
 
 export const appRouter = router({
   system: systemRouter,
@@ -458,6 +462,14 @@ Return ONLY a JSON array of tag strings, nothing else.`;
   orders: ordersRouter,
 
   comments: commentsRouter,
+
+  customers: customersRouter,
+
+  inquiries: inquiriesRouter,
+
+  emailAutomation: emailAutomationRouter,
+
+  invoices: invoicesRouter,
 
   cart: router({
     list: publicProcedure

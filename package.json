@@ -62,12 +62,15 @@
     "image-size": "^2.0.2",
     "input-otp": "^1.4.2",
     "jose": "6.1.0",
+    "jspdf": "^3.0.3",
+    "jspdf-autotable": "^5.0.2",
     "lucide-react": "^0.453.0",
     "multiparty": "^4.2.3",
     "mysql2": "^3.15.0",
     "nanoid": "^5.1.5",
     "next-themes": "^0.4.6",
     "nodemailer": "^7.0.10",
+    "papaparse": "^5.5.3",
     "react": "^19.1.1",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.1.1",
@@ -84,6 +87,7 @@
     "twitter-api-v2": "^1.27.0",
     "vaul": "^1.1.2",
     "wouter": "^3.3.5",
+    "xlsx": "^0.18.5",
     "zod": "^4.1.12"
   },
   "devDependencies": {
