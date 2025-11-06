@@ -31,6 +31,7 @@ import { useState } from "react";
 import { Search, X, ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
+import PricingContactForm from "@/components/PricingContactForm";
 
 // Product data from Excel
 const products = [
@@ -281,6 +282,7 @@ const benefits = [
 export default function Products() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProductForPricing, setSelectedProductForPricing] = useState<any>(null);
   const { addItem } = useCart();
 
   const filteredProducts = products.filter(product => {
@@ -452,30 +454,17 @@ export default function Products() {
                 </CardContent>
 
                 <CardFooter className="flex flex-col gap-3">
-                  <Button 
-                    size="lg" 
-                    className="w-full bg-gradient-to-r from-primary to-secondary"
-                    onClick={() => {
-                      addItem({
-                        id: product.id,
-                        name: product.name,
-                        price: product.price,
-                        category: product.category,
-                      });
-                      toast.success(`${product.name} added to cart!`);
-                    }}
-                  >
-                    <ShoppingCart className="mr-2 w-4 h-4" />
-                    Add to Cart - ${product.price.toLocaleString()}
-                  </Button>
-                  <div className="grid grid-cols-2 gap-2">
-                    <Link href="/contact">
-                      <Button size="sm" variant="outline" className="w-full">
-                        Contact Us
-                      </Button>
-                    </Link>
-                    <Button size="sm" variant="outline" className="w-full">
-                      💬 AI Agent
+                  <div className="w-full space-y-2">
+                    <p className="text-center text-lg font-semibold text-primary">
+                      Please contact us for pricing
+                    </p>
+                    <Button 
+                      size="lg" 
+                      className="w-full bg-gradient-to-r from-primary to-secondary"
+                      onClick={() => setSelectedProductForPricing(product)}
+                    >
+                      <ShoppingCart className="mr-2 w-4 h-4" />
+                      Get Pricing
                     </Button>
                   </div>
                 </CardFooter>
@@ -510,6 +499,18 @@ export default function Products() {
           </div>
         </Card>
       </section>
+
+      {/* Pricing Contact Form */}
+      {selectedProductForPricing && (
+        <PricingContactForm
+          isOpen={!!selectedProductForPricing}
+          onOpenChange={(open) => {
+            if (!open) setSelectedProductForPricing(null);
+          }}
+          productName={selectedProductForPricing.name}
+          productId={selectedProductForPricing.id}
+        />
+      )}
     </div>
   );
 }

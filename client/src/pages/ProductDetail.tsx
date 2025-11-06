@@ -1,10 +1,11 @@
-import { useRoute } from "wouter";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { ShoppingCart, Check, ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useRoute } from "wouter";
+import PricingContactForm from "@/components/PricingContactForm";
 
 // Product data - in a real app, this would come from the database
 const products = [
@@ -38,6 +39,7 @@ Perfect for logistics companies, warehousing operations, and distribution center
 export default function ProductDetail() {
   const [, params] = useRoute("/products/:id");
   const { addItem } = useCart();
+  const [showPricingForm, setShowPricingForm] = useState(false);
   
   const product = products.find(p => p.id === params?.id) || products[0];
 
@@ -91,17 +93,12 @@ export default function ProductDetail() {
             <div className="flex items-center gap-4">
               <Button
                 size="lg"
-                onClick={handleAddToCart}
+                onClick={() => setShowPricingForm(true)}
                 className="bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                Add to Cart
+                Get Pricing
               </Button>
-              <Link href="/contact">
-                <Button size="lg" variant="outline">
-                  Contact Us for Pricing
-                </Button>
-              </Link>
             </div>
 
             <Card>
@@ -163,20 +160,23 @@ export default function ProductDetail() {
             <div className="flex gap-4 justify-center">
               <Button
                 size="lg"
-                onClick={handleAddToCart}
+                onClick={() => setShowPricingForm(true)}
                 className="bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                Add to Cart
+                Get Pricing
               </Button>
-              <Link href="/contact">
-                <Button size="lg" variant="outline">
-                  Schedule a Demo
-                </Button>
-              </Link>
             </div>
           </CardContent>
         </Card>
+
+        {/* Pricing Contact Form */}
+        <PricingContactForm
+          isOpen={showPricingForm}
+          onOpenChange={setShowPricingForm}
+          productName={product.name}
+          productId={product.id}
+        />
       </div>
     </div>
   );

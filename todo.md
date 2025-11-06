@@ -516,3 +516,16 @@
 - [ ] Add order tags and custom fields
 - [ ] Build order bulk actions (status update, export, delete)
 
+
+
+
+## Phase 56: Pricing CTA & Contact Form Lightbox (0/8 tasks)
+- [ ] Create PricingContactForm lightbox component
+- [ ] Add form fields (cameras, intervals, name, email, company)
+- [ ] Implement form validation and submission
+- [ ] Update ProductDetail page pricing display
+- [ ] Update Products listing page pricing
+- [ ] Update admin ProductManagement pricing
+- [ ] Add email notification for pricing inquiries
+- [ ] Test all pricing CTAs and lightbox functionality
+
