@@ -27,6 +27,7 @@ import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/dashboard/Orders";
 import Subscriptions from "./pages/dashboard/Subscriptions";
 import Profile from "./pages/dashboard/Profile";
+import MyAccount from "./pages/MyAccount";
 import Checkout from "@/pages/Checkout";
 import OrderConfirmation from "@/pages/OrderConfirmation";
 import Header from "./components/Header";
@@ -54,6 +55,7 @@ function Router() {
           <Route path={"/dashboard/orders"} component={Orders} />
           <Route path={"/dashboard/subscriptions"} component={Subscriptions} />
           <Route path={"/dashboard/profile"} component={Profile} />
+          <Route path={"/my-account"} component={MyAccount} />
           <Route path="/checkout" component={Checkout} />
           <Route path="/order-confirmation" component={OrderConfirmation} />
           <Route path={"/admin"} component={AdminDashboard} />
