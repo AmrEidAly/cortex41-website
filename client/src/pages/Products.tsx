@@ -24,7 +24,9 @@ import {
   Briefcase,
   Car,
   DoorOpen,
-  QrCode
+  QrCode,
+  Truck,
+  ShoppingBag
 } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
@@ -49,7 +51,7 @@ const products = [
       "Transaction Monitoring"
     ],
     licenses: 5,
-    icon: "🚛",
+    icon: "Truck",
     gradient: "from-blue-500 to-cyan-500",
     category: "Logistics"
   },
@@ -73,7 +75,7 @@ const products = [
       "Traffic Monitoring"
     ],
     licenses: 5,
-    icon: "🏢",
+    icon: "Building2",
     gradient: "from-purple-500 to-pink-500",
     category: "Real Estate"
   },
@@ -92,7 +94,7 @@ const products = [
       "Transaction Security"
     ],
     licenses: 5,
-    icon: "🛍️",
+    icon: "ShoppingBag",
     gradient: "from-cyan-500 to-blue-500",
     category: "Retail"
   },
@@ -111,7 +113,7 @@ const products = [
       "Dwell Times"
     ],
     licenses: 5,
-    icon: "🏥",
+    icon: "Hospital",
     gradient: "from-green-500 to-emerald-500",
     category: "Healthcare"
   },
@@ -128,7 +130,7 @@ const products = [
       "Perimeter Security"
     ],
     licenses: 5,
-    icon: "🏭",
+    icon: "Factory",
     gradient: "from-orange-500 to-red-500",
     category: "Industrial"
   },
@@ -144,7 +146,7 @@ const products = [
       "Access Control"
     ],
     licenses: 5,
-    icon: "👷",
+    icon: "HardHat",
     gradient: "from-yellow-500 to-orange-500",
     category: "Construction"
   },
@@ -164,7 +166,7 @@ const products = [
       "Gate Access ANPR & Residents Verification"
     ],
     licenses: 5,
-    icon: "🏘️",
+    icon: "Home",
     gradient: "from-indigo-500 to-purple-500",
     category: "Residential"
   },
@@ -184,7 +186,7 @@ const products = [
       "Equipment Monitoring"
     ],
     licenses: 5,
-    icon: "⛽",
+    icon: "Fuel",
     gradient: "from-red-500 to-orange-500",
     category: "Energy"
   },
@@ -200,7 +202,7 @@ const products = [
       "Access Control"
     ],
     licenses: 5,
-    icon: "💼",
+    icon: "Briefcase",
     gradient: "from-blue-500 to-purple-500",
     category: "Office"
   },
@@ -216,7 +218,7 @@ const products = [
       "Driver Facial Recognition"
     ],
     licenses: 5,
-    icon: "🚗",
+    icon: "Car",
     gradient: "from-teal-500 to-cyan-500",
     category: "Access Control"
   },
@@ -232,7 +234,7 @@ const products = [
       "Access Logs"
     ],
     licenses: 5,
-    icon: "🚪",
+    icon: "DoorOpen",
     gradient: "from-pink-500 to-rose-500",
     category: "Access Control"
   },
@@ -248,7 +250,7 @@ const products = [
       "Barcode Detection"
     ],
     licenses: 5,
-    icon: "📱",
+    icon: "QrCode",
     gradient: "from-violet-500 to-purple-500",
     category: "Automation"
   }
@@ -417,8 +419,14 @@ export default function Products() {
               <Card className="h-full border-2 hover:border-primary/50 transition-all hover:shadow-lg group">
                 <CardHeader>
                   <div className="flex items-start justify-between mb-4">
-                    <div className="text-5xl group-hover:scale-110 transition-transform">
-                      {product.icon}
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      {(() => {
+                        const iconMap: Record<string, any> = {
+                          Truck, Building2, ShoppingBag, Hospital, Factory, HardHat, Home, Fuel, Briefcase, Car, DoorOpen, QrCode
+                        };
+                        const IconComponent = iconMap[product.icon];
+                        return IconComponent ? <IconComponent className="w-6 h-6 text-primary" /> : null;
+                      })()}
                     </div>
                     <Badge>{product.category}</Badge>
                   </div>

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
-import { ShoppingCart, Check, ArrowLeft } from "lucide-react";
+import { ShoppingCart, Check, ArrowLeft, Truck } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import PricingContactForm from "@/components/PricingContactForm";
 
@@ -30,7 +30,7 @@ Perfect for logistics companies, warehousing operations, and distribution center
       "Customizable dashboards and reporting",
     ],
     licenses: 5,
-    icon: "🚚",
+    icon: Truck,
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
   },
   // Add more products as needed
