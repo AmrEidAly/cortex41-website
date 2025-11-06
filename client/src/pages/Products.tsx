@@ -422,7 +422,18 @@ export default function Products() {
                     <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                       {(() => {
                         const iconMap: Record<string, any> = {
-                          Truck, Building2, ShoppingBag, Hospital, Factory, HardHat, Home, Fuel, Briefcase, Car, DoorOpen, QrCode
+                          Truck: Truck,
+                          Building2: Building2,
+                          ShoppingBag: ShoppingBag,
+                          Hospital: Hospital,
+                          Factory: Factory,
+                          HardHat: HardHat,
+                          Home: Home,
+                          Fuel: Fuel,
+                          Briefcase: Briefcase,
+                          Car: Car,
+                          DoorOpen: DoorOpen,
+                          QrCode: QrCode
                         };
                         const IconComponent = iconMap[product.icon];
                         return IconComponent ? <IconComponent className="w-6 h-6 text-primary" /> : null;
