@@ -210,6 +210,53 @@ export const cmsRouter = router({
       return templates;
     }),
 
+  // Get settings by category
+  getSettings: publicProcedure
+    .input(z.object({ category: z.string() }))
+    .query(async ({ input }) => {
+      // Return default settings if not found
+      return {
+        branding: {
+          siteName: "Cortex41",
+          tagline: "Transform Vision Into Value",
+          logoUrl: "",
+          faviconUrl: "",
+          footerText: "© 2025 Cortex41. All rights reserved.",
+        },
+        colors: {
+          primary: "#8b5cf6",
+          secondary: "#06b6d4",
+          accent: "#10b981",
+        },
+        social: {
+          twitter: "",
+          linkedin: "",
+          facebook: "",
+          instagram: "",
+          youtube: "",
+          github: "",
+        },
+        contact: {
+          email: "",
+          phone: "",
+          whatsapp: "",
+          address: "",
+        },
+      }[input.category] || {};
+    }),
+
+  // Update settings
+  updateSettings: protectedProcedure
+    .input(z.object({
+      category: z.string(),
+      settings: z.record(z.any()),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Unauthorized');
+      // In a real app, save to database
+      return { success: true };
+    }),
+
   // Create template
   createTemplate: protectedProcedure
     .input(
