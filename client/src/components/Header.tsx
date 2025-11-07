@@ -13,6 +13,7 @@ import {
 import { APP_LOGO, APP_TITLE } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
 import CartSidebar from "@/components/CartSidebar";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -61,6 +62,7 @@ export default function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-3">
+            <LanguageSwitcher />
             <CartSidebar />
             {isAuthenticated ? (
               <DropdownMenu>

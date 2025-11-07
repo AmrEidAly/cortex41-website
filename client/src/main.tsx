@@ -7,6 +7,13 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import './lib/i18n';
+
+// Initialize i18n and set initial direction
+const initialLang = localStorage.getItem('i18nextLng') || 'en';
+const htmlElement = document.documentElement;
+htmlElement.setAttribute('lang', initialLang);
+htmlElement.setAttribute('dir', initialLang === 'ar' ? 'rtl' : 'ltr');
 
 const queryClient = new QueryClient();
 
