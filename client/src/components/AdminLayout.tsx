@@ -4,7 +4,6 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import {
   LayoutDashboard,
-  Video,
   FileText,
   Image,
   Settings,
@@ -42,7 +41,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const navItems = [
     { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
     { href: "/admin/blog-posts", icon: FileText, label: "Blog Posts" },
-    { href: "/admin/videos", icon: Video, label: "Videos" },
     { href: "/admin/contact-submissions", icon: Mail, label: "Contact Submissions" },
     { href: "/admin/media", icon: Image, label: "Media Library" },
     { href: "/admin/products", icon: Package, label: "Products" },

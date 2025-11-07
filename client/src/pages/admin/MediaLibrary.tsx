@@ -34,6 +34,7 @@ export default function MediaLibrary() {
   const [selectedMedia, setSelectedMedia] = useState<any>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [uploadingFiles, setUploadingFiles] = useState<string[]>([]);
+  const [filterType, setFilterType] = useState<string>("all"); // all, images, videos, audio, documents
 
   const { data: mediaFiles, refetch } = trpc.cms.media.list.useQuery();
 
@@ -136,17 +137,43 @@ export default function MediaLibrary() {
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
   };
 
-  const filteredMedia = mediaFiles?.filter((media) =>
-    media.originalFilename.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredMedia = mediaFiles?.filter((media) => {
+    const matchesSearch = media.originalFilename.toLowerCase().includes(searchQuery.toLowerCase());
+    if (filterType === "all") return matchesSearch;
+    if (filterType === "images") return matchesSearch && media.mimeType?.startsWith("image/");
+    if (filterType === "videos") return matchesSearch && media.mimeType?.startsWith("video/");
+    if (filterType === "audio") return matchesSearch && media.mimeType?.startsWith("audio/");
+    if (filterType === "documents") return matchesSearch && (media.mimeType?.includes("pdf") || media.mimeType?.includes("document"));
+    return matchesSearch;
+  });
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Media Library</h1>
         <p className="text-muted-foreground mt-2">
-          Upload and manage images, videos, and other media files
+          Upload and manage all your media files - images, videos, audio, and documents
         </p>
+      </div>
+
+      {/* Filter Tabs */}
+      <div className="flex gap-2 flex-wrap">
+        {[
+          { value: "all", label: "All Files" },
+          { value: "images", label: "Images" },
+          { value: "videos", label: "Videos" },
+          { value: "audio", label: "Audio" },
+          { value: "documents", label: "Documents" },
+        ].map((filter) => (
+          <Button
+            key={filter.value}
+            variant={filterType === filter.value ? "default" : "outline"}
+            onClick={() => setFilterType(filter.value)}
+            className="rounded-full"
+          >
+            {filter.label}
+          </Button>
+        ))}
       </div>
 
       {/* Upload Area */}

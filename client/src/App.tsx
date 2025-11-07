@@ -7,7 +7,6 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { CartProvider } from "./contexts/CartContext";
 import Home from "./pages/Home";
 import AdminDashboard from "./pages/admin/Dashboard";
-import AdminVideos from "./pages/admin/Videos";
 import AdminContactSubmissions from "./pages/admin/ContactSubmissions";
 import AdminBlogPosts from "./pages/admin/BlogPosts";
 import AdminOrders from "./pages/admin/Orders";
@@ -59,7 +58,6 @@ function Router() {
           <Route path="/checkout" component={Checkout} />
           <Route path="/order-confirmation" component={OrderConfirmation} />
           <Route path={"/admin"} component={AdminDashboard} />
-          <Route path={"/admin/videos"} component={AdminVideos} />
           <Route path={"/admin/contact-submissions"} component={AdminContactSubmissions} />
           <Route path={"/admin/blog-posts"} component={AdminBlogPosts} />
           <Route path={"/admin/orders"} component={AdminOrders} />
