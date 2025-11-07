@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +28,38 @@ export default function CMS() {
   const [selectedMedia, setSelectedMedia] = useState<any>(null);
   const [pages, setPages] = useState<any[]>([]);
   const [newPageTitle, setNewPageTitle] = useState("");
+  const [isCreating, setIsCreating] = useState(false);
+
+  // Fetch pages on mount
+  const { data: pagesList } = trpc.cms.pages.list.useQuery();
+  const createPageMutation = trpc.cms.pages.create.useMutation();
+
+  // Update pages when data loads
+  useEffect(() => {
+    if (pagesList && pagesList.length > 0) {
+      setPages(pagesList);
+    }
+  }, [pagesList]);
+
+  const handleCreatePage = async () => {
+    if (!newPageTitle.trim()) return;
+    
+    setIsCreating(true);
+    try {
+      const newPage = await createPageMutation.mutateAsync({
+        title: newPageTitle,
+        slug: newPageTitle.toLowerCase().replace(/\s+/g, "-"),
+        siteId: "1", // Default site
+      });
+      
+      setPages((prevPages) => [...prevPages, newPage]);
+      setNewPageTitle("");
+    } catch (error) {
+      console.error("Failed to create page:", error);
+    } finally {
+      setIsCreating(false);
+    }
+  };
 
   // Check if user is admin
   if (!isAuthenticated || user?.role !== "admin") {
@@ -86,7 +118,9 @@ export default function CMS() {
                       value={newPageTitle}
                       onChange={(e) => setNewPageTitle(e.target.value)}
                     />
-                    <Button>Create</Button>
+                    <Button onClick={handleCreatePage} disabled={isCreating || !newPageTitle.trim()} className="gap-2">
+                      {isCreating ? "Creating..." : "Create"}
+                    </Button>
                   </div>
 
                   {/* Pages List */}

@@ -11,6 +11,7 @@ import {
   Users,
   Mail,
   LogOut,
+  Layers,
 } from "lucide-react";
 
 interface AdminLayoutProps {
@@ -40,6 +41,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const navItems = [
     { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/cms", icon: Layers, label: "Content Management" },
     { href: "/admin/blog-posts", icon: FileText, label: "Blog Posts" },
     { href: "/admin/contact-submissions", icon: Mail, label: "Contact Submissions" },
     { href: "/admin/media", icon: Image, label: "Media Library" },
