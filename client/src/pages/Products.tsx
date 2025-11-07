@@ -34,8 +34,10 @@ import { Search, X, ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import PricingContactForm from "@/components/PricingContactForm";
+import { ProductVideoPlayer } from "@/components/ProductVideoPlayer";
 
 // Product data from Excel
+// Note: videoUrl can be added to each product for looping video preview
 const products = [
   {
     id: "CRTX-41-TR-ST-V0010",
@@ -53,7 +55,8 @@ const products = [
     licenses: 5,
     icon: "Truck",
     gradient: "from-blue-500 to-cyan-500",
-    category: "Logistics"
+    category: "Logistics",
+    videoUrl: undefined // Add video URL here
   },
   {
     id: "CRTX-41-RS-FM-V0010",
@@ -418,6 +421,15 @@ export default function Products() {
             >
               <Card className="h-full border-2 hover:border-primary/50 transition-all hover:shadow-lg group">
                 <CardHeader>
+                  {/* Video Preview */}
+                  <div className="mb-4 -mx-6 -mt-6">
+                    <ProductVideoPlayer
+                      videoUrl={(product as any).videoUrl}
+                      productName={product.name}
+                      className="w-full aspect-video bg-black rounded-t-lg overflow-hidden"
+                    />
+                  </div>
+
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                       {(() => {

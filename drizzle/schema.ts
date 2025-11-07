@@ -67,6 +67,7 @@ export const products = mysqlTable("products", {
   maintenanceFeeYearly: int("maintenanceFeeYearly").notNull(), // Yearly maintenance in cents
   features: text("features").notNull(), // JSON array of features
   imageUrl: varchar("imageUrl", { length: 500 }),
+  videoUrl: varchar("videoUrl", { length: 500 }), // Looping product video URL
   galleryImages: text("galleryImages"), // JSON array of image URLs
   stockQuantity: int("stockQuantity").default(0),
   published: boolean("published").default(true).notNull(),

@@ -6,6 +6,7 @@ import { useCart } from "@/contexts/CartContext";
 import { ShoppingCart, Check, ArrowLeft, Truck } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import PricingContactForm from "@/components/PricingContactForm";
+import { ProductVideoPlayer } from "@/components/ProductVideoPlayer";
 
 // Product data - in a real app, this would come from the database
 const products = [
@@ -32,6 +33,7 @@ Perfect for logistics companies, warehousing operations, and distribution center
     licenses: 5,
     icon: Truck,
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
+    videoUrl: undefined, // Add video URL here for looping preview
   },
   // Add more products as needed
 ];
@@ -69,14 +71,23 @@ export default function ProductDetail() {
       {/* Product Detail */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Product Image */}
+          {/* Product Image/Video */}
           <div>
             <Card className="overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-[500px] object-cover"
-              />
+              {(product as any).videoUrl ? (
+                <ProductVideoPlayer
+                  videoUrl={(product as any).videoUrl}
+                  fallbackImageUrl={product.image}
+                  productName={product.name}
+                  className="w-full h-[500px] bg-black"
+                />
+              ) : (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-[500px] object-cover"
+                />
+              )}
             </Card>
           </div>
 
