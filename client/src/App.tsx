@@ -28,6 +28,7 @@ import Orders from "./pages/dashboard/Orders";
 import Subscriptions from "./pages/dashboard/Subscriptions";
 import Profile from "./pages/dashboard/Profile";
 import MyAccount from "./pages/MyAccount";
+import CMS from "./pages/CMS";
 import Checkout from "@/pages/Checkout";
 import OrderConfirmation from "@/pages/OrderConfirmation";
 import Header from "./components/Header";
@@ -66,6 +67,7 @@ function Router() {
           <Route path={"/admin/products"} component={AdminProductManagement} />
           <Route path={"/admin/settings"} component={AdminSiteSettings} />
           <Route path={"/admin/users"} component={AdminCustomers} />
+          <Route path={"/cms"} component={CMS} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />

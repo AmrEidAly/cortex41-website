@@ -2,6 +2,7 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
+import { cmsRouter } from "./routers/cms";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import * as cms from "./cms";
@@ -470,6 +471,8 @@ Return ONLY a JSON array of tag strings, nothing else.`;
   emailAutomation: emailAutomationRouter,
 
   invoices: invoicesRouter,
+
+  cms: cmsRouter,
 
   cart: router({
     list: publicProcedure

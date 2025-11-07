@@ -316,3 +316,10 @@ export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
 
 
+
+
+
+// Import CMS tables - Reusable Content Management System
+export * from './cms_schema';
+export type { CMSPage, InsertCMSPage, CMSContentBlock, InsertCMSContentBlock, CMSTemplate, InsertCMSTemplate, CMSSite, InsertCMSSite, CMSMediaAsset, InsertCMSMediaAsset, CMSRevision, InsertCMSRevision } from './cms_schema';
+
