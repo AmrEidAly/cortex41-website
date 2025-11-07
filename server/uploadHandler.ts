@@ -27,7 +27,7 @@ async function getImageDimensions(filePath: string): Promise<{ width: number; he
   }
 }
 
-export async function handleFileUpload(req: Request, res: Response) {
+export async function handleFileUpload(req: any, res: any) {
   const form = new multiparty.Form();
 
   form.parse(req, async (err, fields, files) => {
@@ -71,22 +71,29 @@ export async function handleFileUpload(req: Request, res: Response) {
 
       // Save to database
       const db = await getDb();
-      const [media] = await db.insert(mediaLibrary).values({
+      if (!db) {
+        throw new Error('Database connection failed');
+      }
+      
+      const result = await db.insert(mediaLibrary).values({
         filename: path.basename(fileKey),
         originalFilename,
         fileUrl,
         fileType,
         fileSize,
-        width: dimensions?.width,
-        height: dimensions?.height,
+        width: dimensions?.width || 0,
+        height: dimensions?.height || 0,
         uploadedBy: userId,
-      }).returning();
+      });
+      
+      const media = result[0] || { id: Date.now() };
 
-      console.log('[Upload] File uploaded successfully:', media.id);
+      console.log('[Upload] File uploaded successfully');
 
       return res.json({
         success: true,
-        media,
+        url: fileUrl,
+        filename: originalFilename,
       });
     } catch (error) {
       console.error('[Upload] Error:', error);
