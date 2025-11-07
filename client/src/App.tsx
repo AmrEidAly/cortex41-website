@@ -13,6 +13,7 @@ import AdminOrders from "./pages/admin/Orders";
 import AdminMediaLibrary from "./pages/admin/MediaLibrary";
 import AdminProductManagement from "./pages/admin/ProductManagement";
 import AdminSiteSettings from "./pages/admin/SiteSettings";
+import AdminCustomers from "./pages/admin/Customers";
 import UseCases from "./pages/UseCases";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -64,6 +65,7 @@ function Router() {
           <Route path={"/admin/media"} component={AdminMediaLibrary} />
           <Route path={"/admin/products"} component={AdminProductManagement} />
           <Route path={"/admin/settings"} component={AdminSiteSettings} />
+          <Route path={"/admin/users"} component={AdminCustomers} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}
           <Route component={NotFound} />
