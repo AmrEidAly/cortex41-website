@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { SEOHreflang } from "./components/SEOHreflang";
 import { CartProvider } from "./contexts/CartContext";
 import Home from "./pages/Home";
 import AdminDashboard from "./pages/admin/Dashboard";

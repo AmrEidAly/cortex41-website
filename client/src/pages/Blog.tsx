@@ -15,10 +15,13 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
+import { useTranslation } from 'react-i18next';
 
 const categories = ["All", "AI", "Computer Vision", "Retail", "Workplace", "Healthcare", "Security", "Best Practices"];
 
 export default function Blog() {
+
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   
@@ -51,18 +54,18 @@ export default function Blog() {
           >
             <Badge className="mb-6 px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
               <BookOpen className="w-4 h-4 mr-2" />
-              Insights & Resources
+              {t('blog.latestArticles')}
             </Badge>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               Cortex41
               <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Blog
+                {t('blog.title')}
               </span>
             </h1>
             
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-              Expert insights on AI, computer vision, and business automation
+              {t('blog.latestArticles')}
             </p>
 
             {/* Search Bar */}
@@ -71,7 +74,7 @@ export default function Blog() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   type="text"
-                  placeholder="Search articles..."
+                  placeholder={t('blog.searchArticles')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-12 h-14 text-lg bg-card/50 backdrop-blur-sm border-primary/20"

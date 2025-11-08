@@ -4,8 +4,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Store, Hospital, Building2, Lock, CheckCircle2, TrendingUp, DollarSign } from "lucide-react";
 import VideoPlayer from "@/components/VideoPlayer";
+import { useTranslation } from 'react-i18next';
 
 export default function UseCases() {
+
+  const { t } = useTranslation();
   const useCases = [
     {
       id: "retail",
@@ -131,13 +134,12 @@ export default function UseCases() {
       <section className="relative overflow-hidden bg-gradient-to-br from-background via-card to-background py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-4">AI Solutions for SMEs</Badge>
+            <Badge variant="secondary" className="mb-4">{t('useCases.subtitle')}</Badge>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Purpose-Built AI For Your Business
+              {t('useCases.title')}
             </h1>
             <p className="text-xl text-muted-foreground mb-8">
-              Explore our specialized AI modules designed for small and medium businesses. 
-              Each solution delivers measurable ROI and deploys in hours, not weeks.
+              {t('useCases.subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact?type=demo">

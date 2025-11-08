@@ -16,6 +16,7 @@ import {
   Shield
 } from "lucide-react";
 import { Link } from "wouter";
+import { useTranslation } from 'react-i18next';
 
 const values = [
   {
@@ -75,6 +76,8 @@ const team = [
 ];
 
 export default function About() {
+
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -87,19 +90,18 @@ export default function About() {
           >
             <Badge className="mb-6 px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
               <Globe className="w-4 h-4 mr-2" />
-              About Cortex41
+              {t('about.title')}
             </Badge>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Making AI
+              {t('about.subtitle')}
               <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Accessible to All
+                {t('about.vision')}
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-              We believe every business deserves access to enterprise-grade AI, 
-              regardless of size or technical expertise.
+              {t('about.visionDesc')}
             </p>
           </motion.div>
         </div>
@@ -114,9 +116,9 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Badge className="mb-4">Our Mission</Badge>
+            <Badge className="mb-4">{t('about.mission')}</Badge>
             <h2 className="text-4xl font-bold mb-6">
-              Democratizing Computer Vision AI
+              {t('about.mission')}
             </h2>
             <p className="text-lg text-muted-foreground mb-6">
               Founded in 2020, Cortex41 was born from a simple observation: while large enterprises 

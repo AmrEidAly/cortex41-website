@@ -19,6 +19,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from 'react-i18next';
 
 const contactMethods = [
   {
@@ -48,6 +49,8 @@ const contactMethods = [
 ];
 
 export default function Contact() {
+
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -113,18 +116,18 @@ export default function Contact() {
           >
             <Badge className="mb-6 px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
               <MessageSquare className="w-4 h-4 mr-2" />
-              Get In Touch
+              {t('contact.getInTouch')}
             </Badge>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Let's Talk About
+              {t('contact.title')}
               <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Your AI Journey
+                {t('contact.subtitle')}
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-              Book a free demo or get in touch with our team
+              {t('contact.weWillRespond')}
             </p>
           </motion.div>
         </div>

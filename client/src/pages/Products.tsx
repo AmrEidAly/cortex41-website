@@ -35,6 +35,7 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import PricingContactForm from "@/components/PricingContactForm";
 import { ProductVideoPlayer } from "@/components/ProductVideoPlayer";
+import { useTranslation } from "react-i18next";
 
 // Product data from Excel
 // Note: videoUrl can be added to each product for looping video preview
@@ -285,6 +286,7 @@ const benefits = [
 ];
 
 export default function Products() {
+  const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProductForPricing, setSelectedProductForPricing] = useState<any>(null);
@@ -315,18 +317,18 @@ export default function Products() {
           >
             <Badge className="mb-6 px-6 py-2 text-sm bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
               <Package className="w-4 h-4 mr-2" />
-              Industry-Specific Solutions
+              {t('products.industrySpecific')}
             </Badge>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               Cortex41
               <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Product Catalog
+                {t('products.title')}
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8">
-              AI-powered solutions tailored for your industry
+              {t('products.subtitle')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

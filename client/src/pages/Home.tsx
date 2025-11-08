@@ -128,7 +128,7 @@ export default function Home() {
               >
                 <Sparkles className="w-4 h-4 mr-2 inline" />
               </motion.div>
-              <span className="relative z-10">Next-Generation Computer Vision AI</span>
+              <span className="relative z-10">{t('home.nextGenVision')}</span>
             </Badge>
           </motion.div>
 
@@ -141,7 +141,7 @@ export default function Home() {
               animate={{ opacity: 1, x: 0, rotateX: 0 }}
               transition={{ duration: 0.8, delay: 0.2, type: "spring" }}
             >
-              Transform
+              {t('home.title').split(' ')[0]}
             </motion.span>
             <div className="block relative overflow-hidden">
               <motion.div
@@ -156,7 +156,7 @@ export default function Home() {
                   repeatDelay: 1,
                 }}
               />
-              {["Vision", "Into", "Value"].map((word, i) => (
+              {t('home.title').split(' ').slice(1).map((word, i) => (
                 <motion.span
                   key={word}
                   initial={{ opacity: 0, y: 50, scale: 0.5 }}
@@ -185,9 +185,9 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-12"
           >
-            Deploy enterprise-grade AI analytics to your existing CCTV infrastructure.
+            {t('home.subtitle')}
             <span className="block mt-2 text-foreground font-semibold">
-              See measurable ROI in 4-6 months. Zero hardware investment.
+              {t('home.description')}
             </span>
           </motion.p>
 
