@@ -316,9 +316,24 @@ export const siteSettings = mysqlTable("site_settings", {
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type InsertSiteSetting = typeof siteSettings.$inferInsert;
 
+/**
+ * API Settings - Store API keys and credentials securely
+ */
+export const apiSettings = mysqlTable("api_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  apiProvider: varchar("apiProvider", { length: 100 }).notNull(), // google, stripe, sendgrid, etc.
+  apiKey: text("apiKey").notNull(), // Encrypted API key
+  apiSecret: text("apiSecret"), // Optional secret key
+  isActive: boolean("isActive").default(true).notNull(),
+  lastValidated: timestamp("lastValidated"),
+  validationStatus: mysqlEnum("validationStatus", ["valid", "invalid", "expired", "unknown"]).default("unknown").notNull(),
+  metadata: text("metadata"), // JSON object for additional settings
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
 
-
-
+export type APISetting = typeof apiSettings.$inferSelect;
+export type InsertAPISetting = typeof apiSettings.$inferInsert;
 
 // Import CMS tables - Reusable Content Management System
 export * from './cms_schema';

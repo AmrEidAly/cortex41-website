@@ -217,28 +217,40 @@
     "learnMore": "تعرف على المزيد"
   },
   "admin": {
-    "dashboard": "لوحة التحكم",
-    "products": "المنتجات",
-    "blog": "المدونة",
-    "orders": "الطلبات",
-    "customers": "العملاء",
-    "analytics": "التحليلات",
-    "settings": "الإعدادات",
-    "mediaLibrary": "مكتبة الوسائط",
-    "contentManagement": "إدارة المحتوى",
-    "siteSettings": "إعدادات الموقع",
-    "addProduct": "إضافة منتج",
-    "editProduct": "تعديل المنتج",
-    "deleteProduct": "حذف المنتج",
-    "addBlogPost": "إضافة مقالة مدونة",
-    "editBlogPost": "تعديل مقالة المدونة",
-    "deleteBlogPost": "حذف مقالة المدونة",
-    "viewOrders": "عرض الطلبات",
-    "viewCustomers": "عرض العملاء",
-    "viewAnalytics": "عرض التحليلات",
-    "manageSettings": "إدارة الإعدادات",
-    "uploadMedia": "تحميل الوسائط",
-    "manageContent": "إدارة المحتوى"
+    "apiSettings": {
+      "title": "إعدادات API",
+      "subtitle": "إدارة مفاتيح API والبيانات الاعتمادية للخدمات الخارجية",
+      "apiKey": "مفتاح API",
+      "apiKeyPlaceholder": "أدخل مفتاح Google Translate API الخاص بك",
+      "googleDescription": "تفعيل الترجمة الآلية لمحتوى موقعك الإلكتروني",
+      "validationStatus": "حالة التحقق",
+      "valid": "صحيح",
+      "invalid": "غير صحيح",
+      "unknown": "لم يتم الاختبار",
+      "lastValidated": "آخر تحقق",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "saveKey": "حفظ مفتاح API",
+      "testConnection": "اختبار الاتصال",
+      "disable": "تعطيل API",
+      "enable": "تفعيل API",
+      "saved": "تم حفظ مفتاح API بنجاح",
+      "saveFailed": "فشل حفظ مفتاح API",
+      "validationFailed": "فشل التحقق",
+      "keyRequired": "مفتاح API مطلوب",
+      "updated": "تم تحديث إعدادات API",
+      "getKeyInstructions": "احصل على مفتاح API من",
+      "learnMore": "Google Cloud Console",
+      "infoAlert": "يتم تشفير مفتاح API الخاص بك وتخزينه بشكل آمن. سيتم استخدامه فقط لترجمة محتوى موقعك الإلكتروني.",
+      "translationFeatures": "ميزات الترجمة",
+      "featuresDescription": "مع تفعيل Google Translate API، يمكنك:",
+      "feature1Title": "الترجمة الآلية",
+      "feature1Desc": "ترجمة جميع محتوى الموقع الإلكتروني تلقائياً إلى لغات متعددة",
+      "feature2Title": "إدارة اللغات",
+      "feature2Desc": "إدارة الترجمات للغة الإنجليزية والعربية والألبانية والألمانية وغيرها",
+      "feature3Title": "مزامنة المحتوى",
+      "feature3Desc": "الحفاظ على الترجمات متزامنة عند تحديث محتواك"
+    }
   },
   "dashboard": {
     "myAccount": "حسابي",
@@ -324,4 +336,3 @@
     "socialLinks": "روابط وسائل التواصل الاجتماعي"
   }
 }
-

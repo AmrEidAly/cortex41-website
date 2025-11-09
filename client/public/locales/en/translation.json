@@ -217,28 +217,40 @@
     "learnMore": "Learn More"
   },
   "admin": {
-    "dashboard": "Dashboard",
-    "products": "Products",
-    "blog": "Blog",
-    "orders": "Orders",
-    "customers": "Customers",
-    "analytics": "Analytics",
-    "settings": "Settings",
-    "mediaLibrary": "Media Library",
-    "contentManagement": "Content Management",
-    "siteSettings": "Site Settings",
-    "addProduct": "Add Product",
-    "editProduct": "Edit Product",
-    "deleteProduct": "Delete Product",
-    "addBlogPost": "Add Blog Post",
-    "editBlogPost": "Edit Blog Post",
-    "deleteBlogPost": "Delete Blog Post",
-    "viewOrders": "View Orders",
-    "viewCustomers": "View Customers",
-    "viewAnalytics": "View Analytics",
-    "manageSettings": "Manage Settings",
-    "uploadMedia": "Upload Media",
-    "manageContent": "Manage Content"
+    "apiSettings": {
+      "title": "API Settings",
+      "subtitle": "Manage API keys and credentials for external services",
+      "apiKey": "API Key",
+      "apiKeyPlaceholder": "Enter your Google Translate API key",
+      "googleDescription": "Enable automated translation of your website content",
+      "validationStatus": "Validation Status",
+      "valid": "Valid",
+      "invalid": "Invalid",
+      "unknown": "Not Tested",
+      "lastValidated": "Last Validated",
+      "active": "Active",
+      "inactive": "Inactive",
+      "saveKey": "Save API Key",
+      "testConnection": "Test Connection",
+      "disable": "Disable API",
+      "enable": "Enable API",
+      "saved": "API key saved successfully",
+      "saveFailed": "Failed to save API key",
+      "validationFailed": "Validation failed",
+      "keyRequired": "API key is required",
+      "updated": "API settings updated",
+      "getKeyInstructions": "Get your API key from",
+      "learnMore": "Google Cloud Console",
+      "infoAlert": "Your API key is encrypted and stored securely. It will only be used to translate your website content.",
+      "translationFeatures": "Translation Features",
+      "featuresDescription": "With Google Translate API enabled, you can:",
+      "feature1Title": "Automated Translation",
+      "feature1Desc": "Automatically translate all website content to multiple languages",
+      "feature2Title": "Language Management",
+      "feature2Desc": "Manage translations for English, Arabic, Albanian, German, and more",
+      "feature3Title": "Content Sync",
+      "feature3Desc": "Keep translations synchronized when you update your content"
+    }
   },
   "dashboard": {
     "myAccount": "My Account",
@@ -324,4 +336,3 @@
     "socialLinks": "Social Links"
   }
 }
-

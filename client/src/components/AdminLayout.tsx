@@ -13,6 +13,7 @@ import {
   LogOut,
   Layers,
   Globe,
+  Key,
 } from "lucide-react";
 
 interface AdminLayoutProps {
@@ -49,6 +50,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     { href: "/admin/products", icon: Package, label: "Products" },
     { href: "/admin/users", icon: Users, label: "Users" },
     { href: "/admin/translations", icon: Globe, label: "Translations" },
+    { href: "/admin/api-settings", icon: Key, label: "API Settings" },
     { href: "/admin/settings", icon: Settings, label: "Settings" },
   ];
 

@@ -14,10 +14,12 @@ import { inquiriesRouter } from "./routers/inquiries";
 import { emailAutomationRouter } from "./routers/emailAutomation";
 import { translationRouter } from "./routers/translation";
 import { invoicesRouter } from "./routers/invoices";
+import { apiSettingsRouter } from "./routers/apiSettings";
 
 export const appRouter = router({
   system: systemRouter,
   translation: translationRouter,
+  apiSettings: apiSettingsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -473,8 +475,6 @@ Return ONLY a JSON array of tag strings, nothing else.`;
   emailAutomation: emailAutomationRouter,
 
   invoices: invoicesRouter,
-
-  cms: cmsRouter,
 
   cart: router({
     list: publicProcedure

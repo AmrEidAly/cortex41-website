@@ -71,6 +71,13 @@
       "when": 1762540437017,
       "tag": "0009_white_darkhawk",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1762684208806,
+      "tag": "0010_foamy_blackheart",
+      "breakpoints": true
     }
   ]
 }
