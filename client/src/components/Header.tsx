@@ -21,7 +21,7 @@ function InlineLanguageSwitcher() {
   const { i18n } = useTranslation();
   const [currentLang, setCurrentLang] = useState(i18n.language || 'en');
   const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const LANGUAGES = [
     { code: 'en', name: 'English', native: 'English', flag: '🇬🇧', rtl: false },

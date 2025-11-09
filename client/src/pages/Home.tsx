@@ -20,12 +20,13 @@ import {
 import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import OrbNavigationMenu from "@/components/OrbNavigationMenu";
 import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [, setLanguage] = useState(i18n.language);
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -38,6 +39,15 @@ export default function Home() {
   const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false);
+
+  // Listen for language changes and trigger re-render
+  useEffect(() => {
+    const handleLanguageChanged = (lng: string) => {
+      setLanguage(lng);
+    };
+    i18n.on('languageChanged', handleLanguageChanged);
+    return () => i18n.off('languageChanged', handleLanguageChanged);
+  }, [i18n]);
 
   // AI Modules with translation keys
   const aiModules = [

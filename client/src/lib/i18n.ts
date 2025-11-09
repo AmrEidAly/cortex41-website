@@ -21,7 +21,7 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: defaultLanguage,
-    debug: false,
+    debug: true,
     ns: ['translation'],
     defaultNS: 'translation',
     backend: {

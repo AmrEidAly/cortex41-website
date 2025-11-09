@@ -260,30 +260,37 @@ const products = [
   }
 ];
 
-const categories = ["All", ...Array.from(new Set(products.map(p => p.category)))];
+// Categories will be dynamically translated in the component
 
-const benefits = [
-  {
-    icon: Clock,
-    title: "Deploy in Hours",
-    description: "Plug and play setup. No complex installation or configuration required."
-  },
-  {
-    icon: DollarSign,
-    title: "Zero Hardware Investment",
-    description: "AI machine included. Just connect your existing CCTV cameras."
-  },
-  {
-    icon: TrendingUp,
-    title: "4-6 Month ROI",
-    description: "See measurable returns quickly through operational efficiencies."
-  },
-  {
-    icon: Shield,
-    title: "Enterprise Security",
-    description: "Bank-grade encryption. Your data stays secure and private."
-  }
-];
+// Benefits will be dynamically translated in the component
+
+// Helper function to translate product data
+function getTranslatedProduct(product: any, t: any) {
+  const productKey = product.id.split('-')[2].toLowerCase();
+  const translationMap: { [key: string]: string } = {
+    'tr': 'transport',
+    'rs': 'realEstate',
+    'rt': 'retail',
+    'hl': 'healthcare',
+    'fc': 'factories',
+    'cn': 'construction',
+    're': 'residential',
+    'ol': 'oilGas',
+    'of': 'office',
+  };
+  
+  const mappedKey = translationMap[productKey] || productKey;
+  
+  return {
+    ...product,
+    name: t(`products.${mappedKey}.name`) || product.name,
+    description: t(`products.${mappedKey}.description`) || product.description,
+    category: t(`products.${mappedKey}.category`) || product.category,
+    features: product.features.map((feature: string, index: number) => 
+      t(`products.${mappedKey}.features.${index}`) || feature
+    )
+  };
+}
 
 export default function Products() {
   const { t } = useTranslation();
@@ -292,9 +299,38 @@ export default function Products() {
   const [selectedProductForPricing, setSelectedProductForPricing] = useState<any>(null);
   const { addItem } = useCart();
 
-  const filteredProducts = products.filter(product => {
-    // Filter by category
-    const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+  // Translate all products
+  const translatedProducts = products.map(p => getTranslatedProduct(p, t));
+  const translatedCategories = [t('common.all'), ...Array.from(new Set(translatedProducts.map(p => p.category)))];
+  
+  // Define benefits with translations
+  const benefits = [
+    {
+      icon: Clock,
+      title: t('products.features.easySetup') || 'Deploy in Hours',
+      description: t('products.features.easySetupDesc') || 'Plug and play setup. No complex installation or configuration required.'
+    },
+    {
+      icon: DollarSign,
+      title: t('products.features.aiIncluded') || 'Zero Hardware Investment',
+      description: t('products.features.aiIncludedDesc') || 'AI machine included. Just connect your existing CCTV cameras.'
+    },
+    {
+      icon: TrendingUp,
+      title: t('products.features.quickROI') || '4-6 Month ROI',
+      description: t('products.features.quickROIDesc') || 'See measurable returns quickly through operational efficiencies.'
+    },
+    {
+      icon: Shield,
+      title: t('products.features.security') || 'Enterprise Security',
+      description: t('products.features.securityDesc') || 'Bank-grade encryption. Your data stays secure and private.'
+    }
+  ];
+
+  const filteredProducts = translatedProducts.filter(product => {
+    // Filter by category - check if selectedCategory is 'All' (initial state) or matches the translated 'All' or matches product category
+    const isShowingAll = selectedCategory === 'All' || selectedCategory === t('common.all');
+    const matchesCategory = isShowingAll || product.category === selectedCategory;
     
     // Filter by search query
     const matchesSearch = searchQuery === "" || 
@@ -396,7 +432,7 @@ export default function Products() {
           
           {/* Category Filters */}
           <div className="flex flex-wrap gap-3 justify-center">
-            {categories.map((category) => (
+            {translatedCategories.map((category) => (
               <Button
                 key={category}
                 variant={selectedCategory === category ? "default" : "outline"}

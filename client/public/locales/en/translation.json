@@ -114,7 +114,16 @@
     "enterpriseSecurity": "Enterprise Security",
     "monthRoi": "Month ROI 4-6",
     "deployInHours": "Deploy in Hours",
-    "features": "Features",
+    "features": {
+      "easySetup": "Easy Setup",
+      "easySetupDesc": "Plug and play setup. No complex installation or configuration required.",
+      "aiIncluded": "AI Included",
+      "aiIncludedDesc": "AI machine included. Just connect your existing CCTV cameras.",
+      "quickROI": "4-6 Month ROI",
+      "quickROIDesc": "See measurable returns quickly through operational efficiencies.",
+      "security": "Enterprise Security",
+      "securityDesc": "Bank-grade encryption. Your data stays secure and private."
+    },
     "pricing": "Pricing",
     "selectProduct": "Select a product to view details"
   },
