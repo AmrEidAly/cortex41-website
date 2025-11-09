@@ -37,6 +37,7 @@ import OrderConfirmation from "@/pages/OrderConfirmation";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import { LanguageDetectionProvider } from "./components/LanguageDetectionProvider";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -96,12 +97,22 @@ function App() {
         defaultTheme="dark"
         // switchable
       >
-        <CartProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
-        </CartProvider>
+        <LanguageDetectionProvider
+          autoDetect={true}
+          debug={false}
+          onLanguageDetected={(lang) => {
+            if (process.env.NODE_ENV === 'development') {
+              console.log('Language auto-detected:', lang.nativeName);
+            }
+          }}
+        >
+          <CartProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Router />
+            </TooltipProvider>
+          </CartProvider>
+        </LanguageDetectionProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
