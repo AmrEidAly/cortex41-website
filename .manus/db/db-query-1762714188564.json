@@ -1,0 +1,90 @@
+{
+  "query": "SELECT contentKey, value FROM translations WHERE languageCode = 'en' AND siteId = 'cortex41' LIMIT 20;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user KhPpjnKGZMvxf7M.root --database LRTEv9NU7WWduvpL7Ad95e --execute SELECT contentKey, value FROM translations WHERE languageCode = 'en' AND siteId = 'cortex41' LIMIT 20;",
+  "rows": [
+    {
+      "contentKey": "common.language",
+      "value": "Language"
+    },
+    {
+      "contentKey": "common.english",
+      "value": "English"
+    },
+    {
+      "contentKey": "common.arabic",
+      "value": "العربية"
+    },
+    {
+      "contentKey": "common.albanian",
+      "value": "Shqip"
+    },
+    {
+      "contentKey": "common.german",
+      "value": "Deutsch"
+    },
+    {
+      "contentKey": "common.search",
+      "value": "Search"
+    },
+    {
+      "contentKey": "common.loading",
+      "value": "Loading..."
+    },
+    {
+      "contentKey": "common.error",
+      "value": "Error"
+    },
+    {
+      "contentKey": "common.success",
+      "value": "Success"
+    },
+    {
+      "contentKey": "common.close",
+      "value": "Close"
+    },
+    {
+      "contentKey": "common.save",
+      "value": "Save"
+    },
+    {
+      "contentKey": "common.cancel",
+      "value": "Cancel"
+    },
+    {
+      "contentKey": "common.delete",
+      "value": "Delete"
+    },
+    {
+      "contentKey": "common.edit",
+      "value": "Edit"
+    },
+    {
+      "contentKey": "common.add",
+      "value": "Add"
+    },
+    {
+      "contentKey": "common.back",
+      "value": "Back"
+    },
+    {
+      "contentKey": "common.next",
+      "value": "Next"
+    },
+    {
+      "contentKey": "common.previous",
+      "value": "Previous"
+    },
+    {
+      "contentKey": "common.submit",
+      "value": "Submit"
+    },
+    {
+      "contentKey": "common.logout",
+      "value": "Logout"
+    }
+  ],
+  "messages": [],
+  "stdout": "contentKey\tvalue\ncommon.language\tLanguage\ncommon.english\tEnglish\ncommon.arabic\tالعربية\ncommon.albanian\tShqip\ncommon.german\tDeutsch\ncommon.search\tSearch\ncommon.loading\tLoading...\ncommon.error\tError\ncommon.success\tSuccess\ncommon.close\tClose\ncommon.save\tSave\ncommon.cancel\tCancel\ncommon.delete\tDelete\ncommon.edit\tEdit\ncommon.add\tAdd\ncommon.back\tBack\ncommon.next\tNext\ncommon.previous\tPrevious\ncommon.submit\tSubmit\ncommon.logout\tLogout\n",
+  "stderr": "",
+  "execution_time_ms": 835
+}

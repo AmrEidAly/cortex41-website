@@ -1,0 +1,100 @@
+{
+  "query": "SELECT DISTINCT contentKey FROM translations WHERE languageCode = 'en' AND siteId = 'cortex41' ORDER BY contentKey LIMIT 30;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user KhPpjnKGZMvxf7M.root --database LRTEv9NU7WWduvpL7Ad95e --execute SELECT DISTINCT contentKey FROM translations WHERE languageCode = 'en' AND siteId = 'cortex41' ORDER BY contentKey LIMIT 30;",
+  "rows": [
+    {
+      "contentKey": "about.badge"
+    },
+    {
+      "contentKey": "about.contactUs"
+    },
+    {
+      "contentKey": "about.joinTeam"
+    },
+    {
+      "contentKey": "about.missionText"
+    },
+    {
+      "contentKey": "about.missionTitle"
+    },
+    {
+      "contentKey": "about.subtitle"
+    },
+    {
+      "contentKey": "about.teamText"
+    },
+    {
+      "contentKey": "about.teamTitle"
+    },
+    {
+      "contentKey": "about.title"
+    },
+    {
+      "contentKey": "about.value1Text"
+    },
+    {
+      "contentKey": "about.value1Title"
+    },
+    {
+      "contentKey": "about.value2Text"
+    },
+    {
+      "contentKey": "about.value2Title"
+    },
+    {
+      "contentKey": "about.value3Text"
+    },
+    {
+      "contentKey": "about.value3Title"
+    },
+    {
+      "contentKey": "about.value4Text"
+    },
+    {
+      "contentKey": "about.value4Title"
+    },
+    {
+      "contentKey": "about.valuesTitle"
+    },
+    {
+      "contentKey": "about.visionText"
+    },
+    {
+      "contentKey": "about.visionTitle"
+    },
+    {
+      "contentKey": "admin.apiSettings.active"
+    },
+    {
+      "contentKey": "admin.apiSettings.apiKey"
+    },
+    {
+      "contentKey": "admin.apiSettings.apiKeyPlaceholder"
+    },
+    {
+      "contentKey": "admin.apiSettings.disable"
+    },
+    {
+      "contentKey": "admin.apiSettings.enable"
+    },
+    {
+      "contentKey": "admin.apiSettings.feature1Desc"
+    },
+    {
+      "contentKey": "admin.apiSettings.feature1Title"
+    },
+    {
+      "contentKey": "admin.apiSettings.feature2Desc"
+    },
+    {
+      "contentKey": "admin.apiSettings.feature2Title"
+    },
+    {
+      "contentKey": "admin.apiSettings.feature3Desc"
+    }
+  ],
+  "messages": [],
+  "stdout": "contentKey\nabout.badge\nabout.contactUs\nabout.joinTeam\nabout.missionText\nabout.missionTitle\nabout.subtitle\nabout.teamText\nabout.teamTitle\nabout.title\nabout.value1Text\nabout.value1Title\nabout.value2Text\nabout.value2Title\nabout.value3Text\nabout.value3Title\nabout.value4Text\nabout.value4Title\nabout.valuesTitle\nabout.visionText\nabout.visionTitle\nadmin.apiSettings.active\nadmin.apiSettings.apiKey\nadmin.apiSettings.apiKeyPlaceholder\nadmin.apiSettings.disable\nadmin.apiSettings.enable\nadmin.apiSettings.feature1Desc\nadmin.apiSettings.feature1Title\nadmin.apiSettings.feature2Desc\nadmin.apiSettings.feature2Title\nadmin.apiSettings.feature3Desc\n",
+  "stderr": "",
+  "execution_time_ms": 51
+}
