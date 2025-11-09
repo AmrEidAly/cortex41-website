@@ -235,3 +235,127 @@
     }
   }
 }
+
+/* RTL (Right-to-Left) Support for Arabic, Hebrew, etc. */
+html[dir="rtl"],
+body.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] *,
+body.rtl * {
+  direction: inherit;
+}
+
+/* Flexbox RTL adjustments */
+html[dir="rtl"] .flex,
+body.rtl .flex {
+  flex-direction: row-reverse;
+}
+
+/* Margin and padding RTL adjustments */
+html[dir="rtl"] .ml-auto,
+body.rtl .ml-auto {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .mr-auto,
+body.rtl .mr-auto {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+html[dir="rtl"] .pl-4,
+body.rtl .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .pr-4,
+body.rtl .pr-4 {
+  padding-right: 0;
+  padding-left: 1rem;
+}
+
+/* Sidebar RTL adjustments */
+html[dir="rtl"] aside,
+body.rtl aside {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+/* Header navigation RTL */
+html[dir="rtl"] nav,
+body.rtl nav {
+  flex-direction: row-reverse;
+}
+
+/* Dropdown menu RTL */
+html[dir="rtl"] [role="menu"],
+body.rtl [role="menu"] {
+  text-align: right;
+}
+
+/* Input and form RTL */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select,
+body.rtl input,
+body.rtl textarea,
+body.rtl select {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Icon positioning RTL */
+html[dir="rtl"] .gap-2,
+body.rtl .gap-2 {
+  gap: 0.5rem;
+}
+
+html[dir="rtl"] .space-x-3 > * + *,
+body.rtl .space-x-3 > * + * {
+  margin-left: 0;
+  margin-right: 0.75rem;
+}
+
+/* Border radius RTL */
+html[dir="rtl"] .rounded-l,
+body.rtl .rounded-l {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+html[dir="rtl"] .rounded-r,
+body.rtl .rounded-r {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+/* Transform RTL */
+html[dir="rtl"] .scale-x-100,
+body.rtl .scale-x-100 {
+  transform: scaleX(-1);
+}
+
+/* Transition smooth for RTL changes */
+html[dir="rtl"],
+body.rtl {
+  transition: direction 0.3s ease, text-align 0.3s ease;
+}
+
+/* Ensure proper text direction for content */
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] a,
+html[dir="rtl"] button,
+body.rtl p,
+body.rtl span,
+body.rtl a,
+body.rtl button {
+  direction: rtl;
+  text-align: right;
+}
+
