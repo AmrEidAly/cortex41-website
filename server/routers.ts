@@ -13,12 +13,14 @@ import { customersRouter } from "./routers/customers";
 import { inquiriesRouter } from "./routers/inquiries";
 import { emailAutomationRouter } from "./routers/emailAutomation";
 import { translationRouter } from "./routers/translation";
+import { translationDbRouter } from "./routers/translationDb";
 import { invoicesRouter } from "./routers/invoices";
 import { apiSettingsRouter } from "./routers/apiSettings";
 
 export const appRouter = router({
   system: systemRouter,
   translation: translationRouter,
+  translationDb: translationDbRouter,
   apiSettings: apiSettingsRouter,
 
   auth: router({

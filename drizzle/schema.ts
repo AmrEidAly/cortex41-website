@@ -337,5 +337,5 @@ export type InsertAPISetting = typeof apiSettings.$inferInsert;
 
 // Import CMS tables - Reusable Content Management System
 export * from './cms_schema';
-export type { CMSPage, InsertCMSPage, CMSContentBlock, InsertCMSContentBlock, CMSTemplate, InsertCMSTemplate, CMSSite, InsertCMSSite, CMSMediaAsset, InsertCMSMediaAsset, CMSRevision, InsertCMSRevision } from './cms_schema';
+export type { CMSPage, InsertCMSPage, CMSContentBlock, InsertCMSContentBlock, CMSTemplate, InsertCMSTemplate, CMSSite, InsertCMSSite, CMSMediaAsset, InsertCMSMediaAsset, CMSRevision, InsertCMSRevision, Translation, InsertTranslation, SupportedLanguage, InsertSupportedLanguage, TranslationStat, InsertTranslationStat } from './cms_schema';
 

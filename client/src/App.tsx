@@ -16,6 +16,7 @@ import AdminProductManagement from "./pages/admin/ProductManagement";
 import AdminSiteSettings from "./pages/admin/SiteSettings";
 import AdminCustomers from "./pages/admin/Customers";
 import APISettings from "./pages/admin/APISettings";
+import TranslationManager from "./pages/admin/TranslationManager";
 import UseCases from "./pages/UseCases";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -31,7 +32,6 @@ import Subscriptions from "./pages/dashboard/Subscriptions";
 import Profile from "./pages/dashboard/Profile";
 import MyAccount from "./pages/MyAccount";
 import CMS from "./pages/CMS";
-import TranslationSettings from "./pages/admin/TranslationSettings";
 import Checkout from "@/pages/Checkout";
 import OrderConfirmation from "@/pages/OrderConfirmation";
 import Header from "./components/Header";
@@ -47,7 +47,7 @@ function Router() {
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/use-cases"} component={UseCases} />
-           <Route path={"/products"} component={Products} />
+          <Route path={"/products"} component={Products} />
           <Route path="/products/:id" component={ProductDetail} />
           <Route path={"/about"} component={About} />
           <Route path={"/contact"} component={Contact} />
@@ -71,7 +71,7 @@ function Router() {
           <Route path={"/admin/settings"} component={AdminSiteSettings} />
           <Route path={"/admin/users"} component={AdminCustomers} />
           <Route path={"/admin/api-settings"} component={APISettings} />
-          <Route path={"/admin/translations"} component={TranslationSettings} />
+          <Route path={"/admin/translations"} component={TranslationManager} />
           <Route path={"/cms"} component={CMS} />
           <Route path={"/404"} component={NotFound} />
           {/* Final fallback route */}

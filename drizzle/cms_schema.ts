@@ -159,3 +159,89 @@ export type InsertCMSMediaAsset = typeof cmsMediaAssets.$inferInsert;
 export type CMSRevision = typeof cmsRevisions.$inferSelect;
 export type InsertCMSRevision = typeof cmsRevisions.$inferInsert;
 
+
+
+/**
+ * Translations - Database-backed multilingual content
+ * Stores all translatable text content with support for unlimited languages
+ */
+export const translations = mysqlTable(
+  "translations",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    siteId: varchar("siteId", { length: 255 }).notNull(), // For multi-site support
+    contentKey: varchar("contentKey", { length: 255 }).notNull(), // e.g., "home.hero.title", "products.page.heading"
+    contentType: varchar("contentType", { length: 100 }).notNull(), // text, html, markdown, image_alt, image_caption
+    languageCode: varchar("languageCode", { length: 10 }).notNull(), // en, ar, sq, de, fr, etc.
+    value: text("value").notNull(), // The translated text
+    originalValue: text("originalValue"), // Original English text for reference
+    isAutoTranslated: boolean("isAutoTranslated").default(false).notNull(), // Whether translated by Google Translate API
+    isApproved: boolean("isApproved").default(false).notNull(), // Whether manually reviewed and approved
+    approvedBy: int("approvedBy"), // User who approved the translation
+    approvedAt: timestamp("approvedAt"),
+    context: text("context"), // Context for translators (where this text appears)
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => ({
+    siteIdIndex: index("site_id_idx").on(table.siteId),
+    contentKeyIndex: index("content_key_idx").on(table.contentKey),
+    languageCodeIndex: index("language_code_idx").on(table.languageCode),
+    keyLanguageIndex: index("key_language_idx").on(table.contentKey, table.languageCode),
+  })
+);
+
+export type Translation = typeof translations.$inferSelect;
+export type InsertTranslation = typeof translations.$inferInsert;
+
+/**
+ * Supported Languages - Define all available languages for the site
+ */
+export const supportedLanguages = mysqlTable(
+  "supported_languages",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    siteId: varchar("siteId", { length: 255 }).notNull(),
+    languageCode: varchar("languageCode", { length: 10 }).notNull(), // en, ar, sq, de, fr
+    languageName: varchar("languageName", { length: 100 }).notNull(), // English, العربية, Shqip, Deutsch
+    nativeName: varchar("nativeName", { length: 100 }).notNull(), // English, العربية, Shqip, Deutsch
+    isDefault: boolean("isDefault").default(false).notNull(), // Default language for the site
+    isRTL: boolean("isRTL").default(false).notNull(), // Right-to-left language (Arabic, Hebrew, etc.)
+    isActive: boolean("isActive").default(true).notNull(),
+    sortOrder: int("sortOrder").default(0).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => ({
+    siteIdIndex: index("site_id_lang_idx").on(table.siteId),
+    languageCodeIndex: index("language_code_lang_idx").on(table.languageCode),
+  })
+);
+
+export type SupportedLanguage = typeof supportedLanguages.$inferSelect;
+export type InsertSupportedLanguage = typeof supportedLanguages.$inferInsert;
+
+/**
+ * Translation Statistics - Track translation progress per language
+ */
+export const translationStats = mysqlTable(
+  "translation_stats",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    siteId: varchar("siteId", { length: 255 }).notNull(),
+    languageCode: varchar("languageCode", { length: 10 }).notNull(),
+    totalKeys: int("totalKeys").default(0).notNull(), // Total content keys to translate
+    translatedKeys: int("translatedKeys").default(0).notNull(), // Keys with translations
+    approvedKeys: int("approvedKeys").default(0).notNull(), // Keys approved by human
+    autoTranslatedKeys: int("autoTranslatedKeys").default(0).notNull(), // Keys auto-translated by API
+    completionPercentage: int("completionPercentage").default(0).notNull(), // 0-100
+    lastUpdated: timestamp("lastUpdated").defaultNow().onUpdateNow().notNull(),
+  },
+  (table) => ({
+    siteIdLanguageIndex: index("site_lang_stats_idx").on(table.siteId, table.languageCode),
+  })
+);
+
+export type TranslationStat = typeof translationStats.$inferSelect;
+export type InsertTranslationStat = typeof translationStats.$inferInsert;
+
