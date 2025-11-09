@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,45 +22,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useRef, useState } from "react";
 import OrbNavigationMenu from "@/components/OrbNavigationMenu";
-
-const aiModules = [
-  {
-    id: "workplace",
-    title: "Workplace Analytics",
-    tagline: "Real-Time Attendance Intelligence",
-    icon: Users,
-    gradient: "from-purple-500 via-pink-500 to-rose-500",
-    videoUrl: "https://video.wixstatic.com/video/55cfc3_50d09c89d5894dc1bece1e46c4211f4a/360p/mp4/file.mp4",
-    stats: { value: "40%", label: "Reduced Overtime" },
-  },
-  {
-    id: "clinic",
-    title: "Clinic Management",
-    tagline: "AI-Powered Safety Compliance",
-    icon: Activity,
-    gradient: "from-cyan-500 via-blue-500 to-indigo-500",
-    videoUrl: "https://video.wixstatic.com/video/55cfc3_9867aad8b36b4049a3f29c43de9ac9d7/720p/mp4/file.mp4",
-    stats: { value: "99%", label: "Compliance Rate" },
-  },
-  {
-    id: "access",
-    title: "Access Management",
-    tagline: "Zero-Touch Security System",
-    icon: Shield,
-    gradient: "from-green-500 via-emerald-500 to-teal-500",
-    videoUrl: "https://video.wixstatic.com/video/11062b_4275536deb4746ff8061950373e53ab0/720p/mp4/file.mp4",
-    stats: { value: "24/7", label: "Autonomous Monitoring" },
-  },
-  {
-    id: "retail",
-    title: "Retail Analytics",
-    tagline: "Predictive Customer Intelligence",
-    icon: ShoppingCart,
-    gradient: "from-orange-500 via-red-500 to-pink-500",
-    videoUrl: "https://video.wixstatic.com/video/11062b_407e13c69b8041af88725714590d991a/720p/mp4/file.mp4",
-    stats: { value: "25%", label: "Sales Increase" },
-  },
-];
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -77,6 +38,46 @@ export default function Home() {
   const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false);
+
+  // AI Modules with translation keys
+  const aiModules = [
+    {
+      id: "workplace",
+      titleKey: "home.workplaceTitle",
+      taglineKey: "home.workplaceTagline",
+      icon: Users,
+      gradient: "from-purple-500 via-pink-500 to-rose-500",
+      videoUrl: "https://video.wixstatic.com/video/55cfc3_50d09c89d5894dc1bece1e46c4211f4a/360p/mp4/file.mp4",
+      statsKey: "home.workplaceStats",
+    },
+    {
+      id: "clinic",
+      titleKey: "home.clinicTitle",
+      taglineKey: "home.clinicTagline",
+      icon: Activity,
+      gradient: "from-cyan-500 via-blue-500 to-indigo-500",
+      videoUrl: "https://video.wixstatic.com/video/55cfc3_9867aad8b36b4049a3f29c43de9ac9d7/720p/mp4/file.mp4",
+      statsKey: "home.clinicStats",
+    },
+    {
+      id: "access",
+      titleKey: "home.accessTitle",
+      taglineKey: "home.accessTagline",
+      icon: Shield,
+      gradient: "from-green-500 via-emerald-500 to-teal-500",
+      videoUrl: "https://video.wixstatic.com/video/11062b_4275536deb4746ff8061950373e53ab0/720p/mp4/file.mp4",
+      statsKey: "home.accessStats",
+    },
+    {
+      id: "retail",
+      titleKey: "home.retailTitle",
+      taglineKey: "home.retailTagline",
+      icon: ShoppingCart,
+      gradient: "from-orange-500 via-red-500 to-pink-500",
+      videoUrl: "https://video.wixstatic.com/video/11062b_407e13c69b8041af88725714590d991a/720p/mp4/file.mp4",
+      statsKey: "home.retailStats",
+    },
+  ];
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background overflow-hidden">
@@ -150,61 +151,54 @@ export default function Home() {
                   x: ["-100%", "200%"],
                 }}
                 transition={{
-                  duration: 2.5,
+                  duration: 3,
                   repeat: Infinity,
-                  ease: "easeInOut",
-                  repeatDelay: 1,
+                  ease: "linear",
                 }}
               />
-              {t('home.title').split(' ').slice(1).map((word, i) => (
-                <motion.span
-                  key={word}
-                  initial={{ opacity: 0, y: 50, scale: 0.5 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ 
-                    duration: 0.6, 
-                    delay: 0.4 + (i * 0.15),
-                    type: "spring",
-                    bounce: 0.4
-                  }}
-                  className="inline-block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent relative mr-3"
-                  style={{
-                    backgroundSize: "200% 200%",
-                    animation: "gradient-shift 4s ease infinite",
-                  }}
-                >
-                  {word}{i < 2 && " "}
-                </motion.span>
-              ))}
+              <motion.span
+                className="block relative bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent"
+                initial={{ opacity: 0, x: 50, rotateX: -90 }}
+                animate={{ opacity: 1, x: 0, rotateX: 0 }}
+                transition={{ duration: 0.8, delay: 0.4, type: "spring" }}
+              >
+                {t('home.title').split(' ').slice(1).join(' ')}
+              </motion.span>
             </div>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-12"
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12"
           >
             {t('home.subtitle')}
-            <span className="block mt-2 text-foreground font-semibold">
-              {t('home.description')}
-            </span>
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="text-lg md:text-xl font-semibold mb-12"
+          >
+            {t('home.description')}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16 pointer-events-auto"
+            transition={{ duration: 0.8, delay: 1 }}
+            className="flex flex-col sm:flex-row gap-6 justify-center mb-16 pointer-events-auto"
           >
-            <Link href="/contact">
+            <Link href="/products">
               <Button 
                 size="lg" 
                 className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-lg px-10 py-7 rounded-full"
               >
                 <span className="relative z-10 flex items-center">
                   <Play className="w-5 h-5 mr-2" />
-                  Watch Live Demo
+                  {t('home.watchLiveDemo')}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-secondary to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -216,7 +210,7 @@ export default function Home() {
                 variant="outline" 
                 className="glass border-2 border-primary/30 hover:border-primary/60 text-lg px-10 py-7 rounded-full backdrop-blur-md"
               >
-                Explore Solutions
+                {t('home.exploreSolutions')}
                 <Brain className="ml-2 h-5 w-5" />
               </Button>
             </Link>
@@ -230,15 +224,15 @@ export default function Home() {
           >
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-primary" />
-              <span>Deploy in Hours</span>
+              <span>{t('home.deployInHours')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-secondary" />
-              <span>Enterprise Security</span>
+              <span>{t('home.enterpriseSecurity')}</span>
             </div>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-accent" />
-              <span>4-6 Month ROI</span>
+              <span>{t('home.roiMonths')}</span>
             </div>
           </motion.div>
 
@@ -274,24 +268,24 @@ export default function Home() {
           >
             <Badge variant="outline" className="mb-4 border-primary/30">
               <Eye className="w-4 h-4 mr-2" />
-              Real-Time Intelligence
+              {t('home.provenPerformance')}
             </Badge>
             <h2 className="text-5xl md:text-7xl font-bold mb-6">
-              Proven{" "}
+              {t('home.provenPerformance')}{" "}
               <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Performance
+                {t('home.provenPerformance')}
               </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Join hundreds of SMEs across UAE & Europe leveraging AI-powered insights
+              {t('home.joinHundreds')}
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
-              { value: 40, suffix: "%", label: "Reduced Overtime Claims", sublabel: "Workplace Analytics", color: "from-purple-500 to-pink-500" },
-              { value: 25, suffix: "%", label: "Increased Sales", sublabel: "Retail Analytics", color: "from-cyan-500 to-blue-500" },
-              { value: 4, suffix: " Mo", label: "Average ROI", sublabel: "Across All Modules", color: "from-green-500 to-emerald-500" },
+              { value: 40, suffix: "%", labelKey: "home.reducedOvertime", sublabelKey: "home.workplaceAnalytics", color: "from-purple-500 to-pink-500" },
+              { value: 25, suffix: "%", labelKey: "home.increasedSales", sublabelKey: "home.retailAnalytics", color: "from-cyan-500 to-blue-500" },
+              { value: 4, suffix: " Mo", labelKey: "home.averageRoi", sublabelKey: "home.acrossAllModules", color: "from-green-500 to-emerald-500" },
             ].map((stat, idx) => (
               <motion.div
                 key={idx}
@@ -304,8 +298,8 @@ export default function Home() {
                     <div className={`text-6xl md:text-7xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-4`}>
                       <AnimatedCounter end={stat.value} suffix={stat.suffix} />
                     </div>
-                    <div className="text-lg font-semibold mb-2">{stat.label}</div>
-                    <div className="text-sm text-muted-foreground">{stat.sublabel}</div>
+                    <div className="text-lg font-semibold mb-2">{t(stat.labelKey)}</div>
+                    <div className="text-sm text-muted-foreground">{t(stat.sublabelKey)}</div>
                     
                     <div className="mt-6 h-2 bg-muted rounded-full overflow-hidden">
                       <motion.div
@@ -335,16 +329,16 @@ export default function Home() {
           >
             <Badge variant="outline" className="mb-4 border-secondary/30">
               <Brain className="w-4 h-4 mr-2" />
-              AI-Powered Solutions
+              {t('home.aiPoweredSolutions')}
             </Badge>
             <h2 className="text-5xl md:text-7xl font-bold mb-6">
-              Choose Your{" "}
+              {t('home.chooseIntelligence')}{" "}
               <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                Intelligence Layer
+                {t('home.chooseIntelligence')}
               </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Purpose-built AI modules that transform your existing cameras into intelligent business systems
+              {t('home.purposeBuilt')}
             </p>
           </motion.div>
 
@@ -360,53 +354,16 @@ export default function Home() {
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
                 >
                   <TiltCard>
-                    <Link href="/use-cases">
-                      <Card className="group relative overflow-hidden aspect-[3/4] cursor-pointer border-2 border-transparent hover:border-primary/50 transition-all">
-                        <video
-                          className="absolute inset-0 w-full h-full object-cover"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                        >
-                          <source src={module.videoUrl} type="video/mp4" />
-                        </video>
-                        
-                        <div className={`absolute inset-0 bg-gradient-to-t ${module.gradient} opacity-60 mix-blend-multiply`} />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                        
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                        
-                        <div className="relative h-full flex flex-col justify-between p-6">
-                          <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${module.gradient} flex items-center justify-center shadow-2xl`}>
-                            <Icon className="w-7 h-7 text-white" />
-                          </div>
-                          
-                          <div>
-                            <h3 className="text-white font-bold text-2xl mb-2">{module.title}</h3>
-                            <p className="text-white/90 text-sm mb-4">{module.tagline}</p>
-                            
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                              <TrendingUp className="w-4 h-4 text-white" />
-                              <span className="text-white font-bold text-sm">{module.stats.value}</span>
-                              <span className="text-white/80 text-xs">{module.stats.label}</span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                          <div className="w-20 h-20 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center">
-                            <ArrowRight className="w-10 h-10 text-primary" />
-                          </div>
-                        </div>
-
-                        <motion.div
-                          className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-50"
-                          animate={{ y: [0, 400, 0] }}
-                          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                        />
-                      </Card>
-                    </Link>
+                    <Card className="glass-card p-6 border-2 border-primary/10 hover:border-primary/30 transition-all h-full flex flex-col">
+                      <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${module.gradient} flex items-center justify-center mb-4`}>
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">{t(module.titleKey)}</h3>
+                      <p className="text-sm text-muted-foreground mb-4 flex-1">{t(module.taglineKey)}</p>
+                      <div className={`p-4 rounded-lg bg-gradient-to-br ${module.gradient} bg-opacity-10 border border-primary/20`}>
+                        <p className="text-sm font-semibold">{t(module.statsKey)}</p>
+                      </div>
+                    </Card>
                   </TiltCard>
                 </motion.div>
               );
@@ -415,54 +372,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="relative py-32 bg-gradient-to-b from-muted/30 to-background">
+      {/* CTA Section */}
+      <section className="relative py-32 bg-gradient-to-b from-background to-muted/30">
         <div className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto space-y-12"
           >
-            <h2 className="text-5xl md:text-7xl font-bold leading-tight">
-              Ready to Deploy{" "}
-              <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                AI Intelligence?
-              </span>
+            <h2 className="text-5xl md:text-7xl font-bold mb-6">
+              {t('home.readyToDeploy')}
             </h2>
-            
-            <p className="text-2xl text-muted-foreground">
-              Book a 30-minute live demo. See your cameras transformed in real-time.
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-12">
+              {t('home.bookDemo30')}
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link href="/contact">
-                <Button 
-                  size="lg" 
-                  className="group bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-xl px-12 py-8 rounded-full"
-                >
-                  <Play className="w-6 h-6 mr-3" />
-                  Schedule Live Demo
-                  <ArrowRight className="ml-3 h-6 w-6 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground pt-8">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-                <span>No credit card required</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-                <span>Custom ROI analysis included</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-                <span>Live Q&A with AI experts</span>
-              </div>
-            </div>
+            <Link href="/contact">
+              <Button size="lg" className="px-10 py-7 rounded-full text-lg">
+                {t('common.bookDemo')}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>
