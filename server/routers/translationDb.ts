@@ -1,9 +1,10 @@
-import { router, adminProcedure, publicProcedure } from "../_core/trpc";
 import { z } from "zod";
 import { getDb } from "../db";
 import { translations, supportedLanguages, translationStats, InsertTranslation, InsertSupportedLanguage } from "../../drizzle/schema";
 import { eq, and } from "drizzle-orm";
 import { translationService } from "../services/translationService";
+import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { TRPCError } from "@trpc/server";
 
 const SITE_ID = "cortex41"; // Default site ID for now
 
