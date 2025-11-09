@@ -12,10 +12,12 @@ import { commentsRouter } from "./routers/comments";
 import { customersRouter } from "./routers/customers";
 import { inquiriesRouter } from "./routers/inquiries";
 import { emailAutomationRouter } from "./routers/emailAutomation";
+import { translationRouter } from "./routers/translation";
 import { invoicesRouter } from "./routers/invoices";
 
 export const appRouter = router({
   system: systemRouter,
+  translation: translationRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
