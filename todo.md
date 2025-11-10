@@ -397,6 +397,9 @@
 
 
 
+## 🆕 CURRENT ISSUES TO FIX
+- [x] Fix caption validation error in /admin/media - make caption field optional (null should be allowed) ✅ FIXED
+
 ## Phase 51: Email Notification System (6/6 tasks) ✅
 - [x] Set up email service integration (simplified console logging for dev)
 - [x] Create order confirmation email template

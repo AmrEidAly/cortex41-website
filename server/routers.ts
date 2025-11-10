@@ -370,8 +370,8 @@ Return ONLY a JSON array of tag strings, nothing else.`;
       update: protectedProcedure
         .input(z.object({
           id: z.number(),
-          alt: z.string().optional(),
-          caption: z.string().optional(),
+          alt: z.string().nullable().optional(),
+          caption: z.string().nullable().optional(),
         }))
         .mutation(async ({ input, ctx }) => {
           if (ctx.user.role !== 'admin') throw new TRPCError({ code: 'FORBIDDEN' });
